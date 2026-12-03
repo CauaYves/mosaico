@@ -1,0 +1,68 @@
+---
+title: Link
+description: Link para outra página, no meio do texto ou com a aparência de botão, com a seta no cursor.
+---
+
+<ComponentPreview name="link-demo" />
+
+Leva a pessoa a outra página. O `Link` fica no meio do texto, na cor da ação e sublinhado. O `LinkButton` tem a aparência do `Button` e serve quando a navegação é a ação principal da tela, como "Começar o cadastro".
+
+## Installation
+
+<Installation name="link" />
+
+## Usage
+
+```tsx
+import { Link, LinkButton } from "@multiclubes/ui/components/link"
+```
+
+```tsx
+<Link href="/termos">Termos de uso</Link>
+<LinkButton href="/entrar">Começar o cadastro</LinkButton>
+```
+
+## Com a aparência de botão
+
+O `LinkButton` aceita as mesmas variantes e os mesmos tamanhos do `Button`.
+
+<ComponentPreview name="link-button" />
+
+## Com o link do framework
+
+Passe o link do framework por `render`. As classes e os atributos do kit vão para ele.
+
+```tsx
+import NextLink from "next/link"
+
+<LinkButton size="xl" render={<NextLink href="/entrar" />}>
+  Começar o cadastro
+</LinkButton>
+```
+
+## Como funciona
+
+- **Sempre um link:** os dois saem como `<a>`, e o leitor de tela anuncia um link. Um `Button` com `render` de link sai como `<a role="button">` e é anunciado como botão; para navegar, use o `LinkButton`.
+- **Cursor:** fica a seta, como nos botões do kit. O navegador dá a mão a qualquer `<a>`, e a mesma tela ficava com a mão no botão que navega e a seta nos outros.
+- **Sublinhado:** o `Link` é sempre sublinhado, para se distinguir do texto em volta sem depender só da cor.
+- **Sem estado desabilitado:** um link não se desabilita. Se a pessoa ainda não pode seguir, não mostre o link ou use um `Button` desabilitado.
+
+## API Reference
+
+### Link
+
+| Prop | Tipo | Padrão | Descrição |
+| --- | --- | --- | --- |
+| `href` | `string` | — | Destino do link. |
+| `render` | `ReactElement` | — | Elemento que substitui o `<a>`, como o link do framework. |
+
+### LinkButton
+
+| Prop | Tipo | Padrão | Descrição |
+| --- | --- | --- | --- |
+| `href` | `string` | — | Destino do link. |
+| `variant` | `"default" \| "outline" \| "secondary" \| "ghost" \| "destructive" \| "link"` | `"default"` | Ênfase, igual à do `Button`. |
+| `size` | `"default" \| "xs" \| "sm" \| "lg" \| "xl"` e os de ícone | `"default"` | Tamanho, igual ao do `Button`. |
+| `render` | `ReactElement` | — | Elemento que substitui o `<a>`, como o link do framework. |
+
+As demais props vão para o `<a>`.

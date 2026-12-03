@@ -30,11 +30,11 @@ export const COMPONENT_GUIDE: Record<string, ComponentGuideEntry> = {
     avoidWhen: "Não use para listar registros comuns; use `item`.",
   },
   button: {
-    need: "botão para uma ação, ou link com aparência de botão",
+    need: "botão para uma ação",
     useWhen:
       "Para disparar uma ação. A variante mostra a ênfase: cheia, secundária, contorno, fantasma, link ou destrutiva.",
     avoidWhen:
-      "Não use para navegar entre páginas sem `render` com o link do framework; para ligar e desligar um estado, use `toggle` ou `switch`.",
+      "Para navegar entre páginas, use o `LinkButton`, do `link`: um `Button` com `render` de link é anunciado como botão. Para ligar e desligar um estado, use `toggle` ou `switch`.",
   },
   "button-group": {
     need: "juntar botões relacionados lado a lado",
@@ -201,6 +201,12 @@ export const COMPONENT_GUIDE: Record<string, ComponentGuideEntry> = {
     useWhen:
       "Para a navegação principal de sites com muitas seções, com painéis que mudam de tamanho entre os itens.",
     avoidWhen: "Para poucos links, use `navigation-menu`.",
+  },
+  link: {
+    need: "link para outra página, no meio do texto ou com aparência de botão",
+    useWhen:
+      "Para navegar: `Link` no meio do texto e `LinkButton` quando a navegação é a ação da tela. Os dois são um `<a>` de verdade, com a seta no cursor, e recebem o link do framework por `render`.",
+    avoidWhen: "Para disparar uma ação na mesma página, use `button`.",
   },
   menubar: {
     need: "barra de menus fixa, como Arquivo, Editar e Exibir",
