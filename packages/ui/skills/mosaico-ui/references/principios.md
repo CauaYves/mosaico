@@ -140,7 +140,7 @@ Antes de criar qualquer elemento visual, ache aqui o componente do kit que resol
 | Necessidade | Componente | Quando usar |
 | --- | --- | --- |
 | mostrar um arquivo ou imagem anexada, com estado de envio e ações | `attachment` | Para anexos em formulários e conversas: miniatura, nome, tamanho, progresso de upload e botões como remover. Não use para listar registros comuns; use `item`. |
-| botão para uma ação, ou link com aparência de botão | `button` | Para disparar uma ação. A variante mostra a ênfase: cheia, secundária, contorno, fantasma, link ou destrutiva. Não use para navegar entre páginas sem `render` com o link do framework; para ligar e desligar um estado, use `toggle` ou `switch`. |
+| botão para uma ação | `button` | Para disparar uma ação. A variante mostra a ênfase: cheia, secundária, contorno, fantasma, link ou destrutiva. Para navegar entre páginas, use o `LinkButton`, do `link`: um `Button` com `render` de link é anunciado como botão. Para ligar e desligar um estado, use `toggle` ou `switch`. |
 | juntar botões relacionados lado a lado | `button-group` | Para ações que andam juntas, como exportar e opções de exportação, num bloco só. Para escolher uma opção entre várias, use `toggle-group`. |
 | marcar ou desmarcar uma opção, ou várias de uma lista | `checkbox` | Para aceitar termos ou escolher várias opções independentes, dentro de um `field`. Para um ajuste que vale na hora, use `switch`; para só uma opção entre várias, use `radio-group`. |
 | escolher de uma lista longa digitando para filtrar, com uma ou várias escolhas | `combobox` | Quando a lista é grande demais para rolar: o campo filtra as sugestões e aceita seleção múltipla em chips. Para poucas opções fixas, use `select`; para busca de ações e páginas, use `command`. |
@@ -175,6 +175,7 @@ Antes de criar qualquer elemento visual, ache aqui o componente do kit que resol
 | menu de ações que abre com o botão direito | `context-menu` | Para ações sobre um item, como renomear ou excluir, em listas e áreas de trabalho. Não deixe uma ação só no botão direito: repita no `dropdown-menu`. |
 | menu de ações que abre ao clicar num botão | `dropdown-menu` | Para ações secundárias agrupadas, como o botão "mais" de uma linha ou o menu da conta. Para escolher um valor de formulário, use `select`. |
 | menu do topo do site com painéis em colunas | `dropdown-navigation` | Para a navegação principal de sites com muitas seções, com painéis que mudam de tamanho entre os itens. Para poucos links, use `navigation-menu`. |
+| link para outra página, no meio do texto ou com aparência de botão | `link` | Para navegar: `Link` no meio do texto e `LinkButton` quando a navegação é a ação da tela. Os dois são um `<a>` de verdade, com a seta no cursor, e recebem o link do framework por `render`. Para disparar uma ação na mesma página, use `button`. |
 | barra de menus fixa, como Arquivo, Editar e Exibir | `menubar` | Em ferramentas com cara de aplicativo de desktop, com muitos comandos agrupados. |
 | links de navegação do topo do site, com submenus | `navigation-menu` | Para a navegação principal de um site com poucas seções. |
 | navegar entre páginas de uma lista longa | `pagination` | Abaixo de tabelas e listas paginadas, com anterior, próxima e números. |
