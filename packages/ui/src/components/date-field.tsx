@@ -44,14 +44,16 @@ function toDisplayDate(value: string) {
 /**
  * Converte o valor do campo para o rascunho da roda.
  *
- * O rascunho é sempre a data que a roda vai exibir — é ela que o "Ok" grava se o
+ * O rascunho é sempre a data que a roda vai exibir — é ela que o "OK" grava se o
  * usuário confirmar sem rolar nada. Por isso passa pelo mesmo limite da roda: sem
- * data (ou com uma incompleta, como o valor parcial da máscara) vira hoje, e uma
- * data fora de `minDate`/`maxDate` vira o limite mais próximo.
+ * data (ou com uma incompleta, como o valor parcial da máscara) vira `defaultDate`
+ * ou, sem ele, hoje; e uma data fora de `minDate`/`maxDate` vira o limite mais próximo.
  */
-function toDraftValue(value: string, minDate?: string, maxDate?: string) {
-  return clampDateToRange(toISODate(value) || undefined, { minDate, maxDate });
+function toDraftValue(value: string, { minDate, maxDate, defaultDate }: DraftRange) {
+  return clampDateToRange(toISODate(value) || defaultDate || undefined, { minDate, maxDate });
 }
+
+type DraftRange = { minDate?: string; maxDate?: string; defaultDate?: string };
 
 interface DateFieldProps
   extends Pick<
@@ -68,6 +70,16 @@ interface DateFieldProps
   minDate?: string;
   /** Limite superior da roda, em "yyyy-MM-dd". Padrão: hoje. */
   maxDate?: string;
+  /**
+   * Onde a roda abre quando o campo está vazio, em "yyyy-MM-dd". Padrão: hoje. Numa
+   * data de nascimento, hoje é a data mais distante da resposta: abrir num ano
+   * provável poupa a rolagem de décadas.
+   *
+   * É só um ponto de partida, não uma resposta: com o campo vazio, o "OK" fica
+   * desligado até a roda ser movida. Uma data plausível gravada por um toque de
+   * reflexo passaria pela validação sem ninguém notar.
+   */
+  defaultDate?: string;
   disabled?: boolean;
   /**
    * "auto" usa a roda em telas menores que 768px e o campo digitável nas maiores.
@@ -83,7 +95,7 @@ interface DateFieldProps
  * Campo de data com forma diferente por dispositivo.
  *
  * No mobile, um campo que abre um drawer com a roda de dia/mês/ano. A roda mexe num
- * rascunho, não no valor: só o "Ok" confirma, então fechar o drawer descarta a escolha.
+ * rascunho, não no valor: só o "OK" confirma, então fechar o drawer descarta a escolha.
  *
  * No desktop, a roda só atrapalha: com teclado, digitar "01/02/1990" é mais rápido
  * que rolar três colunas. Ali o campo vira um input com máscara.
@@ -98,6 +110,7 @@ function DateField({
   label = "Data",
   minDate,
   maxDate,
+  defaultDate,
   disabled,
   mode = "auto",
   size = "default",
@@ -110,7 +123,13 @@ function DateField({
   const useDrawer = mode === "drawer" || (mode === "auto" && isMobile);
 
   const [open, setOpen] = React.useState(false);
-  const [draft, setDraft] = React.useState(() => toDraftValue(value, minDate, maxDate));
+  const range = { minDate, maxDate, defaultDate };
+  const [draft, setDraft] = React.useState(() => toDraftValue(value, range));
+  // Se a roda já foi movida nesta abertura. A roda só avisa mudança de verdade:
+  // montar ou reposicionar não conta.
+  const [moved, setMoved] = React.useState(false);
+  const startsEmpty = Boolean(defaultDate) && !toISODate(value);
+  const awaitingChoice = startsEmpty && !moved;
   const displayInputRef = React.useRef<HTMLInputElement>(null);
 
   if (!useDrawer) {
@@ -139,8 +158,10 @@ function DateField({
   const handleOpenChange = (nextOpen: boolean) => {
     // Reabrir sempre parte do valor atual, descartando um rascunho que tenha
     // sobrado de uma abertura anterior cancelada.
-    if (nextOpen) setDraft(toDraftValue(value, minDate, maxDate));
-    else onBlur?.();
+    if (nextOpen) {
+      setDraft(toDraftValue(value, range));
+      setMoved(false);
+    } else onBlur?.();
     setOpen(nextOpen);
   };
 
@@ -208,7 +229,9 @@ function DateField({
         <div className="mx-auto w-full max-w-sm">
           <DrawerHeader>
             <DrawerTitle>{label}</DrawerTitle>
-            <DrawerDescription className="sr-only">
+            {/* Com o campo vazio, o "OK" espera a roda ser movida e a instrução aparece para dizer por quê. Ela fica até
+                o drawer fechar: sumir no primeiro giro faria a roda pular. */}
+            <DrawerDescription className={startsEmpty ? undefined : "sr-only"}>
               Role as colunas para escolher dia, mês e ano.
             </DrawerDescription>
           </DrawerHeader>
@@ -216,15 +239,18 @@ function DateField({
             <DateWheelPicker
               aria-label={label}
               value={draft}
-              onValueChange={setDraft}
+              onValueChange={(next) => {
+                setDraft(next);
+                setMoved(true);
+              }}
               minDate={minDate}
               maxDate={maxDate}
             />
           </div>
           <DrawerFooter>
-            {/* O Ok acompanha o tamanho do campo: no xl, fica na altura dos outros botões da tela. */}
-            <Button type="button" size={size} onClick={handleConfirm}>
-              Ok
+            {/* O OK acompanha o tamanho do campo: no xl, fica na altura dos outros botões da tela. */}
+            <Button type="button" size={size} onClick={handleConfirm} disabled={awaitingChoice}>
+              OK
             </Button>
           </DrawerFooter>
         </div>

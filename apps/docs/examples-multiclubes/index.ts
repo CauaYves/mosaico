@@ -55,6 +55,7 @@ export const MulticlubesExamples: Record<string, () => Promise<{ default: React.
     "date-field-demo": () => import("./date-field-demo"),
     "dropdown-navigation-demo": () => import("./dropdown-navigation-demo"),
     "dropdown-navigation-links": () => import("./dropdown-navigation-links"),
+    "date-field-default-date": () => import("./date-field-default-date"),
     "date-field-drawer": () => import("./date-field-drawer"),
     "date-field-invalid": () => import("./date-field-invalid"),
     "date-wheel-picker-demo": () => import("./date-wheel-picker-demo"),

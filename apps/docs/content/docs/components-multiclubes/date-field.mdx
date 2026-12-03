@@ -35,7 +35,7 @@ O valor do campo é uma string `dd/MM/yyyy`, que pode estar incompleta enquanto 
 ## Como funciona
 
 - **Desktop (768px ou mais):** com teclado, digitar `01021990` é mais rápido que rolar três colunas. O campo vira um input com máscara `dd/mm/aaaa`.
-- **Celular:** o campo é somente leitura e abre um drawer com o [Date Wheel Picker](/docs/components/date-wheel-picker). A roda mexe num rascunho: só o botão **Ok** grava o valor, então fechar o drawer descarta a escolha.
+- **Celular:** o campo é somente leitura e abre um drawer com o [Date Wheel Picker](/docs/components/date-wheel-picker). A roda mexe num rascunho: só o botão **OK** grava o valor, então fechar o drawer descarta a escolha.
 
 `minDate` e `maxDate` valem só para a roda. O campo digitável aceita qualquer data.
 
@@ -45,6 +45,14 @@ O valor do campo é uma string `dd/MM/yyyy`, que pode estar incompleta enquanto 
 
 <ComponentPreview name="date-field-drawer" />
 
+## Data inicial
+
+Com o campo vazio, a roda abre em hoje. Numa data de nascimento, hoje é a data mais distante da resposta: `defaultDate` abre a roda num ano provável e poupa a rolagem de décadas.
+
+`defaultDate` é um ponto de partida, não uma resposta. Com o campo vazio, o botão **OK** fica desligado até a roda ser movida, e a instrução aparece no drawer. Sem isso, um toque de reflexo gravaria uma data plausível, que passaria pela validação sem ninguém notar.
+
+<ComponentPreview name="date-field-default-date" />
+
 ## Invalid
 
 Use `aria-invalid` no campo e `data-invalid` no `Field` para exibir o erro.
@@ -53,7 +61,7 @@ Use `aria-invalid` no campo e `data-invalid` no `Field` para exibir o erro.
 
 ## Tamanho
 
-`size="xl"` é o campo grande das telas de uma pergunta por vez no celular, na altura do `Input` e do `Button` com `size="xl"`. O botão **Ok** do drawer acompanha o tamanho do campo.
+`size="xl"` é o campo grande das telas de uma pergunta por vez no celular, na altura do `Input` e do `Button` com `size="xl"`. O botão **OK** do drawer acompanha o tamanho do campo.
 
 <ComponentPreview name="date-field-xl" />
 
@@ -62,12 +70,13 @@ Use `aria-invalid` no campo e `data-invalid` no `Field` para exibir o erro.
 | Prop | Tipo | Padrão | Descrição |
 | --- | --- | --- | --- |
 | `value` | `string` | — | Valor em `dd/MM/yyyy`. |
-| `onChange` | `(value: string) => void` | — | Chamado a cada alteração (digitação ou Ok da roda). |
+| `onChange` | `(value: string) => void` | — | Chamado a cada alteração (digitação ou OK da roda). |
 | `onBlur` | `() => void` | — | Chamado ao sair do campo ou fechar o drawer. |
 | `label` | `string` | `"Data"` | Título do drawer. Sem `id`, também é o nome acessível do campo. |
 | `minDate` | `string` | — | Limite inferior da roda (`yyyy-MM-dd`). |
 | `maxDate` | `string` | hoje | Limite superior da roda (`yyyy-MM-dd`). |
+| `defaultDate` | `string` | hoje | Onde a roda abre com o campo vazio (`yyyy-MM-dd`). Com ela, o OK espera a roda ser movida. |
 | `mode` | `"auto" \| "drawer" \| "input"` | `"auto"` | `auto` usa a roda abaixo de 768px. |
-| `size` | `"default" \| "xl"` | `"default"` | `xl` tem 56 px de altura, como o `Input` xl; o Ok do drawer também fica xl. |
+| `size` | `"default" \| "xl"` | `"default"` | `xl` tem 56 px de altura, como o `Input` xl; o OK do drawer também fica xl. |
 | `disabled` | `boolean` | `false` | Desabilita o campo. |
 | `id`, `name`, `placeholder`, `required`, `aria-invalid`, `aria-describedby` | — | — | Repassadas ao `<input>`. |
