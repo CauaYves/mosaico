@@ -88,7 +88,7 @@ function BlockPreview({ name }: { name: string }) {
 function Card({ item, block }: { item: GalleryItem; block?: boolean }) {
   const [saved, setSaved] = React.useState(false);
   return (
-    <div className="group relative flex flex-col rounded-surface bg-card p-1.5 ring-1 ring-foreground/5 transition-shadow focus-within:ring-3 focus-within:ring-ring/50 hover:shadow-md">
+    <div className="group relative flex min-w-0 flex-col rounded-surface bg-card p-1.5 ring-1 ring-foreground/5 transition-shadow focus-within:ring-3 focus-within:ring-ring/50 hover:shadow-md">
       <div
         className={cn(
           "relative overflow-hidden rounded-field bg-muted/50",
@@ -174,7 +174,7 @@ export function HomeGallery({
       title={"Para quem atende o clube,\ne para os agentes também"}
       description="De um lado, as telas e os componentes que os clientes usam. Do outro, as peças dos agentes: as que eles usam para trabalhar e as que mostram o trabalho deles a você."
     >
-      <div className="grid gap-8 lg:grid-cols-[13rem_1fr]">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[13rem_minmax(0,1fr)]">
         <Reveal>
           <div
             role="tablist"
@@ -231,9 +231,12 @@ export function HomeGallery({
           id="galeria-painel"
           role="tabpanel"
           aria-labelledby={`galeria-tab-${tab.id}`}
-          className="flex flex-col gap-6"
+          className="flex min-w-0 flex-col gap-6"
         >
-          <div key={tab.id} className="fluid-stagger grid gap-4 sm:grid-cols-2">
+          <div
+            key={tab.id}
+            className="fluid-stagger grid grid-cols-[minmax(0,1fr)] gap-4 sm:grid-cols-2"
+          >
             {visible.map((item) => (
               <Card key={item.name} item={item} block={tab.id === "blocos"} />
             ))}
