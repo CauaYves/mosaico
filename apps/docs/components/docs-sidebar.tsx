@@ -54,6 +54,8 @@ export function DocsSidebar({
   components: NavItem[];
 }) {
   const pathname = usePathname();
+  // O design system tem grupo próprio: Visão geral e um item por fundamento.
+  const designSystem = sections.filter((item) => item.designSystem);
 
   return (
     <Sidebar
@@ -69,23 +71,45 @@ export function DocsSidebar({
           </SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
-              {sections.map((item) => (
-                <SidebarLink
-                  key={item.url}
-                  item={item}
-                  isActive={
-                    item.url === "/docs"
-                      ? pathname === item.url
-                      : pathname.startsWith(item.url) ||
-                        // As páginas dos componentes de marca ficam sob "Marca".
-                        (item.url === "/docs/marca" &&
-                          brand.some((entry) => entry.url === pathname))
-                  }
-                />
-              ))}
+              {sections
+                .filter((item) => !item.designSystem)
+                .map((item) => (
+                  <SidebarLink
+                    key={item.url}
+                    item={item}
+                    isActive={
+                      item.url === "/docs"
+                        ? pathname === item.url
+                        : pathname.startsWith(item.url) ||
+                          // As páginas dos componentes de marca ficam sob "Marca".
+                          (item.url === "/docs/marca" &&
+                            brand.some((entry) => entry.url === pathname))
+                    }
+                  />
+                ))}
             </SidebarMenu>
           </SidebarGroupContent>
         </SidebarGroup>
+        {designSystem.length > 0 && (
+          <SidebarGroup>
+            <SidebarGroupLabel className="font-medium text-muted-foreground">
+              Design System
+            </SidebarGroupLabel>
+            <SidebarGroupContent>
+              <SidebarMenu className="gap-0.5">
+                {designSystem.map((item) => (
+                  <SidebarLink
+                    key={item.url}
+                    item={
+                      item.designSystem === "overview" ? { ...item, title: "Visão geral" } : item
+                    }
+                    isActive={pathname === item.url}
+                  />
+                ))}
+              </SidebarMenu>
+            </SidebarGroupContent>
+          </SidebarGroup>
+        )}
         <SidebarGroup>
           <SidebarGroupLabel className="font-medium text-muted-foreground">
             Componentes

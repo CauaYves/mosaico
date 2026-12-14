@@ -126,9 +126,11 @@ export function MobileNav({
                   ))}
                 </Section>
                 <Section title="Guias">
-                  {sections.map((item) => (
-                    <MenuLink key={item.url} item={item} icon={ArticleIcon} onClick={close} />
-                  ))}
+                  {sections
+                    .filter((item) => item.designSystem !== "foundation")
+                    .map((item) => (
+                      <MenuLink key={item.url} item={item} icon={ArticleIcon} onClick={close} />
+                    ))}
                 </Section>
                 <Section title="Componentes">
                   <div className="grid grid-cols-2 gap-x-2">

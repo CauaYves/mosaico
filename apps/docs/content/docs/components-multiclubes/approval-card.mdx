@@ -1,0 +1,79 @@
+---
+title: Approval Card
+description: Pedido de permissão de um agente, com o risco em ícone e palavra, a prévia do que muda, Aprovar e Recusar e um prazo opcional.
+---
+
+<ComponentPreview name="approval-card-demo" />
+
+Aparece quando um agente precisa de um sim antes de agir: quem pede, a ação, o risco e o que vai mudar. A pessoa decide com Aprovar ou Recusar. Com prazo, o cartão conta o tempo e, no fim, expira sozinho.
+
+## Installation
+
+<Installation name="approval-card" />
+
+## Usage
+
+```tsx
+import { ApprovalCard } from "@multiclubes/ui/components/approval-card"
+```
+
+```tsx
+<ApprovalCard
+  agent="Cobrança"
+  title="Enviar 312 lembretes de mensalidade"
+  risk="medium"
+  expiresIn={45}
+  preview={'{ "canal": "whatsapp", "destinatarios": 312 }'}
+  onApprove={aprovar}
+  onReject={recusar}
+/>
+```
+
+## Alto risco
+
+Com `risk="high"`, o selo e o botão de aprovar ficam no tom destrutivo, discreto: fundo vermelho bem claro e texto vermelho. Troque o texto do botão pelo verbo da ação, como "Estornar". A prévia aceita as linhas do `code-block`, para mostrar o que sai e o que entra.
+
+<ComponentPreview name="approval-card-high-risk" />
+
+```tsx
+import { CodeBlockLine } from "@multiclubes/ui/components/code-block"
+
+<ApprovalCard
+  risk="high"
+  approveLabel="Estornar"
+  preview={
+    <>
+      <CodeBlockLine variant="removed">saldo: R$ 360,00</CodeBlockLine>
+      <CodeBlockLine variant="added">saldo: R$ 180,00</CodeBlockLine>
+    </>
+  }
+/>
+```
+
+## Como funciona
+
+- **Risco:** baixo, médio ou alto, sempre com ícone e palavra. O médio usa o amarelo de destaque e o alto, o tom destrutivo.
+- **Decisão:** ao clicar, o cartão chama o callback, trava os dois botões e mostra "Aprovado" ou "Recusado".
+- **Prazo:** `expiresIn` é o prazo em segundos. O relógio desce a cada segundo, fica vermelho nos últimos 10 e, no zero, mostra "Expirou", trava as ações e chama `onExpire`. Depois da decisão, o relógio para.
+- **Leitor de tela:** o cartão é uma região com o nome da ação. O relógio tem `role="timer"` e não é lido a cada segundo; só o fim do prazo é anunciado. Os botões levam o título como descrição.
+- **Movimento:** a troca de cor do relógio dura 200 ms e some com `prefers-reduced-motion`.
+
+## API Reference
+
+### ApprovalCard
+
+| Prop | Tipo | Padrão | Descrição |
+| --- | --- | --- | --- |
+| `agent` | `string` | — | Nome do agente que pede. |
+| `title` | `string` | — | A ação pedida. |
+| `description` | `ReactNode` | — | Contexto curto do pedido. |
+| `risk` | `"low" \| "medium" \| "high"` | `"low"` | Risco da ação. |
+| `preview` | `ReactNode` | — | O que muda: texto ou linhas do `code-block`, em fonte mono. |
+| `expiresIn` | `number` | — | Prazo em segundos. Sem ele, não há relógio. |
+| `approveLabel` | `string` | `"Aprovar"` | Texto do botão de aprovar. |
+| `rejectLabel` | `string` | `"Recusar"` | Texto do botão de recusar. |
+| `onApprove` | `() => void` | — | Chamado ao aprovar. |
+| `onReject` | `() => void` | — | Chamado ao recusar. |
+| `onExpire` | `() => void` | — | Chamado quando o prazo acaba. |
+
+As demais props vão para a `section` de fora.

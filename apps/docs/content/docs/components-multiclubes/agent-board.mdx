@@ -1,0 +1,71 @@
+---
+title: Agent Board
+description: Quadro de agentes em colunas por status, com contagem, e um cartão por trabalho com agente, projeto, saída, tempo e custo.
+---
+
+<ComponentPreview name="agent-board-demo" />
+
+Mostra de uma vez o que cada agente está fazendo: o que está na fila, o que está rodando, o que precisa da pessoa e o que já terminou. Os cartões que esperam uma aprovação ganham o contorno amarelo do destaque.
+
+## Installation
+
+<Installation name="agent-board" />
+
+## Usage
+
+```tsx
+import { AgentBoard, AgentBoardCard, AgentBoardColumn } from "@multiclubes/ui/components/agent-board"
+```
+
+```tsx
+<AgentBoard>
+  <AgentBoardColumn status="running">
+    <AgentBoardCard
+      agent="Financeiro"
+      project="Conciliação de mensalidades"
+      output="Cruzando 318 boletos com o extrato"
+      elapsed="4 min"
+      cost="US$ 0,42"
+    />
+  </AgentBoardColumn>
+  <AgentBoardColumn status="waiting">
+    <AgentBoardCard agent="Cobrança" project="Lembretes de vencimento">
+      <Button size="sm">Revisar e aprovar</Button>
+    </AgentBoardCard>
+  </AgentBoardColumn>
+</AgentBoard>
+```
+
+## Como funciona
+
+- **Colunas por status:** cada `AgentBoardColumn` recebe um status de `agent-status` e mostra o chip dele como título, com ícone e palavra. As colunas usuais são `queued`, `running`, `waiting` e `done`; troque o nome com `title`.
+- **Contagem:** sai do número de cartões, ou de `count` quando a coluna mostra só uma parte. A coluna é uma região com o nome e a contagem, como "Rodando (2)".
+- **Aprovação em amarelo:** os cartões da coluna `waiting` ganham o contorno amarelo. O vermelho fica só para falha, nunca para pedir aprovação.
+- **Ações:** o que vai em `children` aparece entre a saída e o rodapé do cartão, como o botão que leva à aprovação.
+- **Custo pronto:** `cost` recebe o texto já formatado. Para formatar um número em pt-BR, use `formatAgentCost`, do `agent-tree`.
+- **Layout:** as colunas se ajustam à largura, com no mínimo 240 px cada, e quebram de linha em telas estreitas.
+
+## API Reference
+
+### AgentBoardColumn
+
+| Prop | Tipo | Padrão | Descrição |
+| --- | --- | --- | --- |
+| `status` | `AgentStatusValue` | — | Status da coluna: define o chip e o destaque dos cartões. |
+| `title` | `string` | nome do status | Troca o nome da coluna. |
+| `count` | `number` | nº de cartões | Total ao lado do título. |
+| `empty` | `ReactNode` | `"Nenhum agente aqui"` | Texto da coluna vazia. |
+
+### AgentBoardCard
+
+| Prop | Tipo | Padrão | Descrição |
+| --- | --- | --- | --- |
+| `agent` | `string` | — | Nome do agente. |
+| `avatar` | `string` | — | Imagem do agente. Sem ela, aparecem as iniciais. |
+| `initials` | `string` | iniciais do nome | Troca as iniciais do avatar. |
+| `project` | `ReactNode` | — | Projeto em que o agente trabalha. |
+| `output` | `ReactNode` | — | Resumo do que o agente fez, em até duas linhas. |
+| `elapsed` | `ReactNode` | — | Tempo decorrido. |
+| `cost` | `ReactNode` | — | Custo já formatado. |
+
+`AgentBoard` aceita as props de uma `div`.

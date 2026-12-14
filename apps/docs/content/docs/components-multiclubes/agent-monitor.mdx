@@ -1,0 +1,62 @@
+---
+title: Agent Monitor
+description: Cartão compacto de um agente, com etapa atual, relógio da execução, custo, tokens, status e o pedido de aprovação quando ele espera a pessoa.
+---
+
+<ComponentPreview name="agent-monitor-demo" />
+
+Mostra um agente de relance: quem é, o que está fazendo agora, há quanto tempo, quanto já custou e em que status está. Quando o agente precisa da pessoa, o cartão traz a pergunta com os botões Aprovar e Recusar.
+
+## Installation
+
+<Installation name="agent-monitor" />
+
+## Usage
+
+```tsx
+import { AgentMonitor } from "@multiclubes/ui/components/agent-monitor"
+```
+
+```tsx
+<AgentMonitor
+  name="Cobrança"
+  status="waiting"
+  step="Lembretes prontos para envio"
+  startedAt={inicio}
+  cost={0.86}
+  tokens={18_420}
+  approval={{
+    question: "Enviar lembrete de mensalidade para 38 sócios por WhatsApp?",
+    onApprove: enviar,
+    onReject: cancelar,
+  }}
+/>
+```
+
+## Como funciona
+
+- **Relógio:** com `startedAt`, o tempo corre a cada segundo enquanto o status é `running` ou `waiting`. Com `duration`, em milissegundos, o tempo fica parado nesse valor.
+- **Aprovação:** só aparece com o status `waiting` e a prop `approval`. Com o cartão em foco, Enter aprova e Esc recusa; os atalhos aparecem nos botões e vão em `aria-keyshortcuts`. Dentro dos botões, o teclado é o de qualquer botão.
+- **Métricas:** tempo, custo e tokens formam uma lista de definições, com o nome de cada uma para o leitor de tela. O custo sai na moeda de `currency`, em pt-BR; os tokens, em forma curta ("18,4 mil").
+- **Etapa atual:** é anunciada com educação (`aria-live="polite"`) quando muda.
+- **Avatar:** sem `avatarSrc`, ou enquanto a imagem carrega, aparecem as iniciais do nome.
+
+## API Reference
+
+### AgentMonitor
+
+| Prop | Tipo | Padrão | Descrição |
+| --- | --- | --- | --- |
+| `name` | `string` | — | Nome do agente. Também nomeia o cartão. |
+| `status` | `"queued" \| "running" \| "waiting" \| "done" \| "failed" \| "stopped"` | — | Status do agente. |
+| `step` | `ReactNode` | — | O que o agente está fazendo agora. |
+| `avatarSrc` | `string` | — | Imagem do agente. |
+| `initials` | `string` | — | Troca as iniciais tiradas do nome. |
+| `startedAt` | `number \| Date` | — | Início da execução. |
+| `duration` | `number` | — | Duração fixa, em milissegundos. Tem prioridade sobre `startedAt`. |
+| `cost` | `number` | — | Custo da execução até agora. |
+| `currency` | `string` | `"BRL"` | Moeda do custo. |
+| `tokens` | `number` | — | Tokens usados. |
+| `approval` | `{ question, onApprove?, onReject?, approveLabel?, rejectLabel? }` | — | Pedido de aprovação, mostrado com o status `waiting`. |
+
+As demais props vão para o `<article>` da raiz.

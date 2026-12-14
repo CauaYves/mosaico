@@ -1,0 +1,70 @@
+---
+title: Agent Plan
+description: Plano de um agente para revisar e acompanhar, com etapas numeradas, status, tempo de cada etapa, progresso e retomada a partir da etapa que falhou.
+---
+
+<ComponentPreview name="agent-plan-demo" />
+
+Mostra o que um agente vai fazer, ou está fazendo, como uma lista numerada de etapas. Cada etapa tem o status em ícone e palavra; a que está rodando mostra o tempo correndo e as encerradas mostram quanto levaram. No topo, a barra de progresso diz quantas etapas já terminaram.
+
+## Installation
+
+<Installation name="agent-plan" />
+
+## Usage
+
+```tsx
+import { AgentPlan } from "@multiclubes/ui/components/agent-plan"
+```
+
+```tsx
+<AgentPlan
+  title="Fechamento de novembro"
+  steps={[
+    { id: "extratos", title: "Ler extratos do mês", status: "done", duration: 42_000 },
+    { id: "conciliar", title: "Conciliar mensalidades", status: "running", startedAt: inicio },
+    { id: "relatorio", title: "Gerar relatório de inadimplência", status: "queued" },
+  ]}
+/>
+```
+
+## Revisão e falha
+
+Com `awaitingApproval`, o plano espera a pessoa: aparece a ação "Aprovar plano", que chama `onApprove`. Numa etapa que falhou, o `error` explica o que deu errado e, com `onRetry`, o botão "Tentar desta etapa" devolve o `id` da etapa para o agente retomar dali.
+
+<ComponentPreview name="agent-plan-review" />
+
+## Como funciona
+
+- **Status:** vem do `agent-status`, o mesmo vocabulário dos outros componentes de agentes. Sempre ícone e palavra: a cor nunca é a única pista.
+- **Tempo:** a etapa `running` com `startedAt` mostra o tempo correndo, atualizado a cada segundo. As outras mostram `duration`, em milissegundos, se houver.
+- **Progresso:** conta as etapas `done`. O leitor de tela ouve "3 de 6 etapas", e não só a porcentagem; o título do plano dá nome à barra e à seção.
+- **Lista:** as etapas são uma lista ordenada. O número de cada uma também vai em texto para o leitor de tela ("Etapa 2: …").
+- **Destaque:** a etapa que espera a pessoa usa o amarelo do status. Evite outro destaque amarelo na mesma tela.
+
+## API Reference
+
+### AgentPlan
+
+| Prop | Tipo | Padrão | Descrição |
+| --- | --- | --- | --- |
+| `title` | `ReactNode` | `"Plano"` | Nome do plano. Também nomeia a barra de progresso. |
+| `steps` | `AgentPlanStep[]` | — | Etapas, na ordem. |
+| `onRetry` | `(stepId: string) => void` | — | Mostra "Tentar desta etapa" nas etapas que falharam. |
+| `awaitingApproval` | `boolean` | `false` | O plano espera a revisão da pessoa. |
+| `onApprove` | `() => void` | — | Ação do botão de aprovar. |
+| `approveLabel` | `string` | `"Aprovar plano"` | Texto do botão de aprovar. |
+
+### AgentPlanStep
+
+| Campo | Tipo | Descrição |
+| --- | --- | --- |
+| `id` | `string` | Identificador, devolvido por `onRetry`. |
+| `title` | `ReactNode` | Nome da etapa. |
+| `detail` | `ReactNode` | Linha de apoio. |
+| `status` | `"queued" \| "running" \| "waiting" \| "done" \| "failed" \| "stopped"` | Status da etapa. |
+| `startedAt` | `number \| Date` | Início da etapa que está rodando. |
+| `duration` | `number` | Duração da etapa encerrada, em milissegundos. |
+| `error` | `ReactNode` | O que deu errado, na etapa que falhou. |
+
+As demais props vão para a `<section>` da raiz.

@@ -72,6 +72,7 @@ export const COMPONENT_CATEGORIES = [
       "chart-donut",
       "code-block",
       "data-table",
+      "file-card",
       "item",
       "kbd",
       "qr-code",
@@ -100,6 +101,21 @@ export const COMPONENT_CATEGORIES = [
       "separator",
     ],
   },
+  {
+    name: "Agentes",
+    components: [
+      "agent-activity-log",
+      "agent-board",
+      "agent-inbox",
+      "agent-lanes",
+      "agent-monitor",
+      "agent-plan",
+      "agent-status",
+      "agent-tree",
+      "approval-card",
+      "tool-call-card",
+    ],
+  },
   { name: "Mensagens", components: ["bubble", "message", "message-scroller"] },
   {
     name: "Marca",
@@ -109,11 +125,21 @@ export const COMPONENT_CATEGORIES = [
 
 /** Componentes recentes: ganham o selo "Novo" e vêm primeiro na ordem "Novos". */
 export const NEW_COMPONENTS = new Set([
+  "agent-activity-log",
+  "agent-board",
+  "agent-inbox",
+  "agent-lanes",
+  "agent-monitor",
+  "agent-plan",
+  "agent-status",
+  "agent-tree",
+  "approval-card",
   "backdrop-text",
   "bottom-nav",
   "brand-card",
   "copy-field",
   "dropdown-navigation",
+  "file-card",
   "gradient-panel",
   "link",
   "qr-code",
@@ -121,6 +147,7 @@ export const NEW_COMPONENTS = new Set([
   "seal",
   "success-check",
   "ticket",
+  "tool-call-card",
 ]);
 
 export function getComponentCategory(name: string): string {

@@ -27,6 +27,8 @@ export type NavItem = {
   keywords?: string[];
   /** Coluna do rodapé em que o item aparece. */
   group?: "docs" | "principios" | "ia";
+  /** Página do design system: fica no grupo próprio da barra lateral, e não em Seções. */
+  designSystem?: "overview" | "foundation";
 };
 
 const contentDir = join(process.cwd(), "content", "docs");
@@ -35,12 +37,38 @@ const contentDir = join(process.cwd(), "content", "docs");
 // componentes próprios da Multiclubes, mantidas à mão. As duas viram /docs/components/*.
 const COMPONENT_DIRS = ["components", "components-multiclubes"] as const;
 
+export const DESIGN_SYSTEM_URL = "/docs/design-system";
+
+/** Fundamentos do design system, na ordem da navegação: cada um é content/docs/design-system/<slug>.mdx. */
+export const FOUNDATION_PAGES = [
+  { slug: "cores", title: "Cores" },
+  { slug: "tipografia", title: "Tipografia" },
+  { slug: "raio", title: "Raio" },
+  { slug: "sombras", title: "Sombras" },
+  { slug: "espacamento", title: "Espaçamento" },
+  { slug: "movimento", title: "Movimento" },
+  { slug: "iconografia", title: "Iconografia" },
+  { slug: "foco", title: "Foco" },
+  { slug: "camadas", title: "Camadas" },
+] as const;
+
+export type FoundationSlug = (typeof FOUNDATION_PAGES)[number]["slug"];
+
 /** Páginas avulsas, na ordem em que aparecem na navegação. */
 export const SECTIONS: NavItem[] = [
   { title: "Introdução", url: "/docs", group: "docs" },
   { title: "Por que um design system", url: "/docs/por-que-um-design-system", group: "principios" },
   { title: "Regras de design", url: "/docs/regras-de-design", group: "principios" },
   { title: "Animações", url: "/docs/animacoes", group: "principios" },
+  { title: "Design System", url: DESIGN_SYSTEM_URL, group: "principios", designSystem: "overview" },
+  ...FOUNDATION_PAGES.map(
+    ({ slug, title }): NavItem => ({
+      title,
+      url: `${DESIGN_SYSTEM_URL}/${slug}`,
+      designSystem: "foundation",
+      keywords: ["design system", "fundamentos", "tokens"],
+    }),
+  ),
   { title: "Para IA", url: "/docs/para-ia", group: "ia" },
   { title: "Componentes", url: "/docs/components", group: "docs" },
   { title: "Marca", url: "/docs/marca", group: "docs" },

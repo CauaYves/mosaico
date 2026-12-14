@@ -13,6 +13,18 @@ import { ComponentPreview } from "@/components/component-preview";
 import { ComponentSource } from "@/components/component-source";
 import { ComponentsList } from "@/components/components-list";
 import { CopyButton } from "@/components/copy-button";
+import {
+  ColorsPanel,
+  FocusPanel,
+  IconsPanel,
+  LayersPanel,
+  MotionPanel,
+  NumbersPanel,
+  RadiusPanel,
+  ShadowsPanel,
+  SpacingPanel,
+  TypographyPanel,
+} from "@/components/design-system/foundation-panels";
 import { Installation } from "@/components/installation";
 import { headingId } from "@/lib/docs";
 
@@ -154,6 +166,17 @@ export const mdxComponents = {
   ComponentsList,
   Installation,
   Kbd,
+  // Painéis dos fundamentos, usados em content/docs/design-system/*.mdx.
+  ColorsPanel,
+  TypographyPanel,
+  NumbersPanel,
+  RadiusPanel,
+  ShadowsPanel,
+  SpacingPanel,
+  MotionPanel,
+  IconsPanel,
+  FocusPanel,
+  LayersPanel,
   Link,
   // Ícones que os MDX do shadcn importam de lucide/tabler (o sync remove esses imports).
   ExternalLinkIcon: ArrowSquareOutIcon,

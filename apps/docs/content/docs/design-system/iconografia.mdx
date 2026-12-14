@@ -1,0 +1,14 @@
+---
+title: Iconografia
+description: Os ícones Phosphor, seus pesos e como usá-los nos componentes.
+---
+
+O kit usa só os ícones [Phosphor](https://phosphoricons.com). O `init` do Mosaico já configura a biblioteca, e nenhum componente traz o `lucide-react` do shadcn oficial.
+
+<IconsPanel />
+
+## Na prática
+
+- Importe de `@phosphor-icons/react` (ou de `@phosphor-icons/react/dist/ssr` em componentes de servidor).
+- Ícone ao lado de texto é decorativo: `aria-hidden`. Botão só com ícone precisa de texto para leitor de tela.
+- Não use só o ícone, nem só a cor, para comunicar estado.

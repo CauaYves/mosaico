@@ -1,0 +1,14 @@
+---
+title: Raio
+description: Arredondamento por nível de aninhamento, derivado de um único token.
+---
+
+As formas do Mosaico são suaves, como a logo. Em vez de um raio por componente, há três níveis: `rounded-surface` para superfícies (Card, Dialog), `rounded-field` para campos e botões, e `rounded-item` para itens de menu e de lista. Cada nível interno é o externo menos `--radius-step`, então os cantos ficam concêntricos.
+
+<RadiusPanel />
+
+## Na prática
+
+- Escolha o nível pelo papel do elemento, não pelo tamanho.
+- Um contêiner pode sobrescrever `--surface-radius` para reescalar tudo o que está dentro dele.
+- Botões são pílulas (`rounded-full`).

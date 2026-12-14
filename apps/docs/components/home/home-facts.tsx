@@ -22,7 +22,7 @@ export function HomeFacts({
 
   return (
     <HomeSection
-      n={5}
+      n={7}
       id="numeros"
       eyebrow="Em números"
       title="Tudo contado direto do código"

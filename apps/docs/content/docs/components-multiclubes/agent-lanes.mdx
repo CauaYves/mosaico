@@ -1,0 +1,69 @@
+---
+title: Agent Lanes
+description: Linha do tempo com uma faixa por agente, para ver quem trabalhou em quê e quando, com o status de cada bloco, os pedidos de aprovação e a linha de agora.
+---
+
+<ComponentPreview name="agent-lanes-demo" />
+
+Mostra vários agentes trabalhando no mesmo eixo de tempo. Cada agente tem uma faixa, e cada trecho de trabalho é um bloco posicionado pelo início e pelo fim, na cor do status. Os pedidos de aprovação levam o ícone de mão, e a linha azul marca o momento atual.
+
+## Installation
+
+<Installation name="agent-lanes" />
+
+## Usage
+
+```tsx
+import { AgentLanes } from "@multiclubes/ui/components/agent-lanes"
+```
+
+```tsx
+<AgentLanes
+  now={210_000}
+  lanes={[
+    {
+      id: "financeiro",
+      label: "Financeiro",
+      blocks: [
+        { id: "f1", label: "Ler extratos do mês", status: "done", start: 20_000, end: 62_000 },
+        { id: "f2", label: "Conciliar mensalidades", status: "running", start: 62_000 },
+      ],
+    },
+  ]}
+/>
+```
+
+Os tempos são em milissegundos desde o começo da execução. Um bloco sem `end` vai até `now`.
+
+## Como funciona
+
+- **Eixo:** vai de zero até `duration` ou, sem ela, até o maior entre `now` e o fim dos blocos. As marcas ("0s", "30s", "1m"…) escolhem sozinhas um intervalo que deixa no máximo oito; para fixar, use `tickEvery`.
+- **Cor e texto:** a cor do bloco vem de `AGENT_STATUS_TONES`, do `agent-status`. Cada bloco também tem o nome, o status e o intervalo em texto: na dica ao passar o mouse e para o leitor de tela ("Conciliar mensalidades, Concluído, de 1m 02s a 2m 20s").
+- **Leitor de tela:** as faixas são uma lista, e os blocos de cada faixa, outra lista dentro dela. O eixo e a linha de agora são desenho e ficam fora da leitura; o momento atual vai em texto no começo.
+- **Telas estreitas:** a linha do tempo tem largura mínima e rola na horizontal dentro do `scroll-area`. O nome do agente fica preso à esquerda durante a rolagem.
+- **Limites:** não há zoom nem clique nos blocos. Para o detalhe de uma execução, use `agent-plan` ou `agent-monitor`.
+
+## API Reference
+
+### AgentLanes
+
+| Prop | Tipo | Padrão | Descrição |
+| --- | --- | --- | --- |
+| `lanes` | `AgentLanesLane[]` | — | Uma faixa por agente: `{ id, label, blocks }`. |
+| `now` | `number` | — | Momento atual, em milissegundos. Sem ele, não há linha de agora. |
+| `duration` | `number` | — | Comprimento do eixo, em milissegundos. |
+| `tickEvery` | `number` | — | Intervalo entre as marcas do eixo, em milissegundos. |
+| `label` | `string` | `"Linha do tempo dos agentes"` | Nome da linha do tempo para o leitor de tela. |
+
+### AgentLanesBlock
+
+| Campo | Tipo | Descrição |
+| --- | --- | --- |
+| `id` | `string` | Identificador do bloco. |
+| `label` | `string` | Nome do trecho de trabalho. |
+| `status` | `"queued" \| "running" \| "waiting" \| "done" \| "failed" \| "stopped"` | Status, que define a cor. |
+| `start` | `number` | Início, em milissegundos. |
+| `end` | `number` | Fim, em milissegundos. Sem ele, vai até `now`. |
+| `approval` | `boolean` | Marca um pedido de aprovação, com o ícone de mão. |
+
+As demais props vão para a `<div>` da raiz.

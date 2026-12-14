@@ -1,0 +1,44 @@
+---
+title: File Card
+description: Miniatura de arquivo com o esboço do conteúdo e a etiqueta do formato, como PDF, planilha, slide ou código.
+---
+
+<ComponentPreview name="file-card-demo" />
+
+Mostra de relance que tipo de arquivo é: uma folha com o esboço do conteúdo (texto, planilha, slide, código, imagem) e a etiqueta do formato na borda.
+
+## Installation
+
+<Installation name="file-card" />
+
+## Usage
+
+```tsx
+import { FileCard } from "@multiclubes/ui/components/file-card"
+```
+
+```tsx
+<FileCard format="pdf" />
+```
+
+## Numa lista de arquivos
+
+Ponha o nome e o tamanho ao lado, em texto: a miniatura sozinha não diz qual é o arquivo.
+
+<ComponentPreview name="file-card-attachment" />
+
+## Como funciona
+
+- **Decorativo por padrão:** sem `label`, a miniatura fica fora da árvore de acessibilidade, porque o nome do arquivo ao lado já diz o formato. Quando ela aparece sozinha, passe `label` (por exemplo "Arquivo PDF").
+- **Cores das etiquetas:** seguem as que as pessoas já associam a cada formato (vermelho para PDF, verde para planilha), fora da paleta da marca. A etiqueta repete o formato em texto, então a cor não é a única pista.
+- **Tamanho fixo:** a folha tem 56 × 72 px. Formatos sem esboço próprio (`doc`, `pdf`, `txt`) usam o de texto.
+- **Não é um anexo:** para mostrar um arquivo enviado, com progresso e ações, use `attachment`.
+
+## API Reference
+
+| Prop | Tipo | Padrão | Descrição |
+| --- | --- | --- | --- |
+| `format` | `FileCardFormat` | — | Formato do arquivo: define o esboço e a etiqueta. Os valores ficam em `FILE_CARD_FORMATS`. |
+| `label` | `string` | — | Texto para leitores de tela. Sem ele, a miniatura é decorativa. |
+
+As demais props vão para o `<div>` de fora.

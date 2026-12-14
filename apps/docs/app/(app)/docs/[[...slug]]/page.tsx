@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ComponentPreview } from "@/components/component-preview";
 import { ComponentsGallery, type GalleryItem } from "@/components/components-gallery";
+import { DesignSystemOverview } from "@/components/design-system/design-system-overview";
 import { DocsCopyPage } from "@/components/docs-copy-page";
 import { DocsTableOfContents } from "@/components/docs-toc";
 import {
@@ -13,7 +14,13 @@ import {
 } from "@/lib/component-categories";
 import { getComponentNeed } from "@/lib/component-guide";
 import { getComponentVariations } from "@/lib/component-variations";
-import { getAllSlugs, getComponentPages, getNeighbours, getPage } from "@/lib/docs";
+import {
+  DESIGN_SYSTEM_URL,
+  getAllSlugs,
+  getComponentPages,
+  getNeighbours,
+  getPage,
+} from "@/lib/docs";
 import { compileMdx } from "@/lib/mdx";
 
 export const dynamicParams = false;
@@ -36,6 +43,9 @@ export default async function Page({ params }: Props) {
 
   if (page.url === "/docs/components") return <ComponentsPage brand={false} />;
   if (page.url === "/docs/marca") return <ComponentsPage brand />;
+  if (page.url === DESIGN_SYSTEM_URL) {
+    return <DesignSystemOverview title={page.title} description={page.description} />;
+  }
 
   const neighbours = getNeighbours(page.url);
   const { content, toc: pageToc } = await compileMdx(page.body);

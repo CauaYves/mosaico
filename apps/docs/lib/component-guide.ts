@@ -314,6 +314,82 @@ export const COMPONENT_GUIDE: Record<string, ComponentGuideEntry> = {
     avoidWhen: "Para poucos dados fixos, use `table`.",
     build: "Não tem item próprio no registry: instale `table` e o pacote `@tanstack/react-table`.",
   },
+  "agent-activity-log": {
+    need: "mostrar o que um agente fez numa execução, evento a evento, com hora, agente e tipo",
+    useWhen:
+      "Para o registro de uma execução: início, repasses, ferramentas, erros, novas tentativas e fim, com os subagentes numa raia recuada e perguntas com botões de resposta na linha.",
+    avoidWhen:
+      "Para conversa entre a pessoa e o agente, use `bubble`; para os passos de raciocínio de uma resposta, use `trace`.",
+  },
+  "agent-board": {
+    need: "acompanhar vários agentes e seus trabalhos num quadro por status",
+    useWhen:
+      "Para ver de uma vez o que está na fila, rodando, esperando aprovação e concluído, com agente, projeto, saída, tempo e custo em cada cartão; os que esperam a pessoa ganham o destaque amarelo.",
+    avoidWhen:
+      "Para a hierarquia entre orquestrador e subagentes, use `agent-tree`; para o passo a passo de uma execução, use `agent-activity-log`.",
+  },
+  "agent-inbox": {
+    need: "acompanhar as tarefas que os agentes tocam em segundo plano e agir nas que pedem algo",
+    useWhen:
+      "Numa central de agentes: abas por status com contagem (Precisa de você, Rodando, Concluídas, Falharam) e, em cada linha, só a ação que cabe: aprovar e recusar, tentar de novo ou abrir.",
+    avoidWhen:
+      "Para um único pedido de permissão em destaque, use `approval-card`; para as etapas de uma só tarefa, use `trace`; para listar registros comuns, use `item`.",
+  },
+  "agent-lanes": {
+    need: "ver numa linha do tempo o que cada agente fez e quando, lado a lado",
+    useWhen:
+      "Para acompanhar ou revisar uma execução com vários agentes: uma faixa por agente, blocos na cor do status, pedidos de aprovação marcados e a linha de agora.",
+    avoidWhen:
+      "Para um agente só, use `agent-monitor` ou `agent-plan`; para datas e prazos de tarefas, use `table` ou `calendar`.",
+  },
+  "agent-monitor": {
+    need: "acompanhar um agente num cartão compacto: o que está fazendo, há quanto tempo, quanto custou",
+    useWhen:
+      "Em painéis com vários agentes: etapa atual, relógio, custo, tokens e status; quando o agente espera a pessoa, a pergunta com Aprovar e Recusar no próprio cartão.",
+    avoidWhen:
+      "Para o passo a passo de uma execução, use `agent-plan`; para comparar agentes no tempo, use `agent-lanes`.",
+  },
+  "agent-plan": {
+    need: "mostrar o plano de um agente em etapas, para a pessoa revisar e acompanhar",
+    useWhen:
+      'Antes e durante a execução de um agente: etapas numeradas com status e tempo, progresso no topo, "Aprovar plano" na revisão e "Tentar desta etapa" na que falhou.',
+    avoidWhen:
+      "Para etapas de um cadastro ou fluxo da pessoa, use `item` ou `questionnaire`; para vários agentes no tempo, use `agent-lanes`.",
+  },
+  "agent-status": {
+    need: "dizer em que estado está um agente, uma tarefa ou uma etapa",
+    useWhen:
+      "Em qualquer tela de agentes: chip com ícone e palavra (rodando, precisa de você, concluído, falhou, na fila, parado), ou o ponto em listas densas.",
+    avoidWhen: "Para status de registros comuns, como sócio ativo ou pendente, use `badge`.",
+  },
+  "agent-tree": {
+    need: "mostrar um orquestrador e seus subagentes como uma árvore de cartões",
+    useWhen:
+      "Para ver quem coordena e quem executa, com status, ferramentas, tempo e o custo somado por ramo, navegável pelo teclado.",
+    avoidWhen:
+      "Para acompanhar trabalhos por status, use `agent-board`; para a ordem dos eventos, use `agent-activity-log`.",
+  },
+  "approval-card": {
+    need: "pedir à pessoa que aprove ou recuse uma ação de um agente antes que ela aconteça",
+    useWhen:
+      "Quando um agente vai fazer algo que precisa de um sim, como enviar mensagens em massa ou estornar um valor: mostra quem pede, o risco em ícone e palavra, a prévia do que muda e um prazo opcional que trava as ações ao expirar.",
+    avoidWhen:
+      "Para confirmar uma ação que a própria pessoa disparou, use `alert-dialog`; para várias tarefas esperando, use `agent-inbox`.",
+  },
+  "tool-call-card": {
+    need: "mostrar uma chamada de ferramenta de um agente, com status, tempo, argumentos e resultado",
+    useWhen:
+      "Na conversa ou no detalhe de uma tarefa de agente: nome da ferramenta em mono, tempo correndo enquanto roda, duração ao terminar, erro à vista quando falha e argumentos e resultado recolhíveis, com tokens e custo.",
+    avoidWhen:
+      "Para a sequência resumida de passos de um agente, use `trace`; para mostrar só um trecho de código, use `code-block`.",
+  },
+  "file-card": {
+    need: "miniatura que mostra de relance o tipo de um arquivo, como PDF, planilha ou código",
+    useWhen:
+      "Em listas e grades de documentos, ao lado do nome e do tamanho do arquivo: a folha esboça o conteúdo e a etiqueta diz o formato.",
+    avoidWhen:
+      "Para um arquivo enviado pela pessoa, com progresso e ações, use `attachment`; numa lista com título e ações, ponha a miniatura num `item`.",
+  },
   item: {
     need: "linha de lista com ícone, número ou imagem, título, descrição e ações, como etapas de um plano",
     useWhen:
