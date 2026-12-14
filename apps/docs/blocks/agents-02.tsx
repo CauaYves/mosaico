@@ -1,17 +1,17 @@
-import { ClockIcon } from "@phosphor-icons/react/dist/ssr";
-import { cn } from "cn";
-import type * as React from "react";
-import { Children } from "react";
 import {
   AGENT_STATUS_LABELS,
   AgentStatus,
   type AgentStatusValue,
-} from "@/registry/mosaico/components/mosaico/agent-status";
-import { Avatar, AvatarFallback, AvatarImage } from "@/registry/mosaico/components/mosaico/avatar";
+} from "@multiclubes/ui/components/agent-status";
+import { Avatar, AvatarFallback, AvatarImage } from "@multiclubes/ui/components/avatar";
+import { Button } from "@multiclubes/ui/components/button";
+import { ClockIcon, PlusIcon } from "@phosphor-icons/react/dist/ssr";
+import { cn } from "cn";
+import type * as React from "react";
+import { Children } from "react";
 
-// Quadro de agentes: uma coluna por status, com a contagem, e um cartão por trabalho.
-// Os cartões da coluna "waiting" ganham o contorno amarelo do destaque: esperam a pessoa.
-// Vermelho fica só para falha, nunca para aprovação.
+// Quadro dos agentes por status: o que está na fila, rodando, esperando a pessoa e concluído,
+// com agente, projeto, saída, tempo e custo em cada cartão. Os que esperam ganham o destaque.
 
 function AgentBoard({ className, ...props }: React.ComponentProps<"div">) {
   return (
@@ -69,6 +69,7 @@ function AgentBoardColumn({
         </span>
       </header>
       {total > 0 ? (
+        // biome-ignore lint/a11y/noRedundantRoles: sem marcadores, o Safari/VoiceOver deixa de anunciar a lista
         <ul role="list" className="flex flex-col gap-2">
           {children}
         </ul>
@@ -182,4 +183,70 @@ function AgentBoardCard({
   );
 }
 
-export { AgentBoard, AgentBoardCard, AgentBoardColumn };
+export default function Agents02() {
+  return (
+    <main className="min-h-svh bg-background text-foreground">
+      <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 py-10">
+        <header className="flex flex-wrap items-end gap-4">
+          <div className="flex min-w-0 flex-1 flex-col gap-1">
+            <h1 className="text-2xl font-semibold tracking-tight">Quadro dos agentes</h1>
+            <p className="text-sm text-muted-foreground">
+              Cada agente na coluna do seu status, com o que entregou, o tempo e o custo.
+            </p>
+          </div>
+          <Button className="rounded-full">
+            <PlusIcon data-icon="inline-start" aria-hidden />
+            Novo agente
+          </Button>
+        </header>
+        <AgentBoard>
+          <AgentBoardColumn status="queued">
+            <AgentBoardCard
+              agent="Pesquisa"
+              project="Pesquisa de satisfação"
+              output="Aguardando as respostas da semana"
+            />
+          </AgentBoardColumn>
+          <AgentBoardColumn status="running">
+            <AgentBoardCard
+              agent="Financeiro"
+              project="Conciliação de mensalidades"
+              output="Cruzando 318 boletos com o extrato de novembro"
+              elapsed="4 min"
+              cost="US$ 0,42"
+            />
+            <AgentBoardCard
+              agent="Relatórios"
+              project="Relatório de inadimplência"
+              output="Agrupando os atrasos por categoria de sócio"
+              elapsed="2 min"
+              cost="US$ 0,18"
+            />
+          </AgentBoardColumn>
+          <AgentBoardColumn status="waiting">
+            <AgentBoardCard
+              agent="Cobrança"
+              project="Lembretes de vencimento"
+              output="12 e-mails prontos para enviar aos sócios em atraso"
+              elapsed="6 min"
+              cost="US$ 0,31"
+            >
+              <Button size="sm" className="w-fit">
+                Revisar e aprovar
+              </Button>
+            </AgentBoardCard>
+          </AgentBoardColumn>
+          <AgentBoardColumn status="done">
+            <AgentBoardCard
+              agent="Orquestrador"
+              project="Fechamento de outubro"
+              output="Fechamento conferido e enviado à diretoria"
+              elapsed="11 min"
+              cost="US$ 1,07"
+            />
+          </AgentBoardColumn>
+        </AgentBoard>
+      </div>
+    </main>
+  );
+}

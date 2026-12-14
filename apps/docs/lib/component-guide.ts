@@ -321,20 +321,6 @@ export const COMPONENT_GUIDE: Record<string, ComponentGuideEntry> = {
     avoidWhen:
       "Para conversa entre a pessoa e o agente, use `bubble`; para os passos de raciocínio de uma resposta, use `trace`.",
   },
-  "agent-board": {
-    need: "acompanhar vários agentes e seus trabalhos num quadro por status",
-    useWhen:
-      "Para ver de uma vez o que está na fila, rodando, esperando aprovação e concluído, com agente, projeto, saída, tempo e custo em cada cartão; os que esperam a pessoa ganham o destaque amarelo.",
-    avoidWhen:
-      "Para a hierarquia entre orquestrador e subagentes, use `agent-tree`; para o passo a passo de uma execução, use `agent-activity-log`.",
-  },
-  "agent-inbox": {
-    need: "acompanhar as tarefas que os agentes tocam em segundo plano e agir nas que pedem algo",
-    useWhen:
-      "Numa central de agentes: abas por status com contagem (Precisa de você, Rodando, Concluídas, Falharam) e, em cada linha, só a ação que cabe: aprovar e recusar, tentar de novo ou abrir.",
-    avoidWhen:
-      "Para um único pedido de permissão em destaque, use `approval-card`; para as etapas de uma só tarefa, use `trace`; para listar registros comuns, use `item`.",
-  },
   "agent-lanes": {
     need: "ver numa linha do tempo o que cada agente fez e quando, lado a lado",
     useWhen:
@@ -367,14 +353,14 @@ export const COMPONENT_GUIDE: Record<string, ComponentGuideEntry> = {
     useWhen:
       "Para ver quem coordena e quem executa, com status, ferramentas, tempo e o custo somado por ramo, navegável pelo teclado.",
     avoidWhen:
-      "Para acompanhar trabalhos por status, use `agent-board`; para a ordem dos eventos, use `agent-activity-log`.",
+      "Para acompanhar trabalhos por status, parta do bloco agents-02 (quadro dos agentes); para a ordem dos eventos, use `agent-activity-log`.",
   },
   "approval-card": {
     need: "pedir à pessoa que aprove ou recuse uma ação de um agente antes que ela aconteça",
     useWhen:
       "Quando um agente vai fazer algo que precisa de um sim, como enviar mensagens em massa ou estornar um valor: mostra quem pede, o risco em ícone e palavra, a prévia do que muda e um prazo opcional que trava as ações ao expirar.",
     avoidWhen:
-      "Para confirmar uma ação que a própria pessoa disparou, use `alert-dialog`; para várias tarefas esperando, use `agent-inbox`.",
+      "Para confirmar uma ação que a própria pessoa disparou, use `alert-dialog`; para várias tarefas esperando, parta do bloco agents-01 (central de agentes).",
   },
   "tool-call-card": {
     need: "mostrar uma chamada de ferramenta de um agente, com status, tempo, argumentos e resultado",

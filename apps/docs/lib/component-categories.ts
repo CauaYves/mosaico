@@ -105,8 +105,6 @@ export const COMPONENT_CATEGORIES = [
     name: "Agentes",
     components: [
       "agent-activity-log",
-      "agent-board",
-      "agent-inbox",
       "agent-lanes",
       "agent-monitor",
       "agent-plan",
@@ -126,8 +124,6 @@ export const COMPONENT_CATEGORIES = [
 /** Componentes recentes: ganham o selo "Novo" e vêm primeiro na ordem "Novos". */
 export const NEW_COMPONENTS = new Set([
   "agent-activity-log",
-  "agent-board",
-  "agent-inbox",
   "agent-lanes",
   "agent-monitor",
   "agent-plan",

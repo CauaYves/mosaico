@@ -1,13 +1,7 @@
 "use client";
 
-import { ArrowClockwiseIcon, ArrowRightIcon, CheckIcon, XIcon } from "@phosphor-icons/react";
-import { cn } from "cn";
-import * as React from "react";
-import {
-  AgentStatus,
-  type AgentStatusValue,
-} from "@/registry/mosaico/components/mosaico/agent-status";
-import { Button } from "@/registry/mosaico/components/mosaico/button";
+import { AgentStatus, type AgentStatusValue } from "@multiclubes/ui/components/agent-status";
+import { Button } from "@multiclubes/ui/components/button";
 import {
   Item,
   ItemActions,
@@ -15,18 +9,22 @@ import {
   ItemDescription,
   ItemGroup,
   ItemTitle,
-} from "@/registry/mosaico/components/mosaico/item";
+} from "@multiclubes/ui/components/item";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@multiclubes/ui/components/tabs";
 import {
-  Tabs,
-  TabsContent,
-  TabsList,
-  TabsTrigger,
-} from "@/registry/mosaico/components/mosaico/tabs";
+  ArrowClockwiseIcon,
+  ArrowRightIcon,
+  CheckIcon,
+  PlusIcon,
+  XIcon,
+} from "@phosphor-icons/react";
+import { cn } from "cn";
+import * as React from "react";
 
 // Caixa de entrada das tarefas que os agentes tocam em segundo plano: abas por status, com a
 // contagem, e a ação de cada linha conforme o status (aprovar, tentar de novo ou abrir).
 
-export type AgentInboxTask = {
+type AgentInboxTask = {
   id: string;
   /** O que a tarefa faz, como "Enviar 312 lembretes de mensalidade". */
   title: string;
@@ -37,9 +35,9 @@ export type AgentInboxTask = {
   time: string;
 };
 
-export const AGENT_INBOX_FILTERS = ["all", "waiting", "running", "done", "failed"] as const;
+const AGENT_INBOX_FILTERS = ["all", "waiting", "running", "done", "failed"] as const;
 
-export type AgentInboxFilter = (typeof AGENT_INBOX_FILTERS)[number];
+type AgentInboxFilter = (typeof AGENT_INBOX_FILTERS)[number];
 
 const FILTER_LABELS: Record<AgentInboxFilter, string> = {
   all: "Todas",
@@ -240,4 +238,75 @@ function AgentInbox({
   );
 }
 
-export { AgentInbox };
+const TASKS: AgentInboxTask[] = [
+  {
+    id: "t1",
+    title: "Enviar 312 lembretes de mensalidade",
+    agent: "Cobrança",
+    status: "waiting",
+    time: "há 2 min",
+  },
+  {
+    id: "t2",
+    title: "Estornar R$ 180,00 do sócio 4471",
+    agent: "Financeiro",
+    status: "waiting",
+    time: "há 6 min",
+  },
+  {
+    id: "t3",
+    title: "Conciliar o extrato de novembro",
+    agent: "Financeiro",
+    status: "running",
+    time: "há 9 min",
+  },
+  {
+    id: "t4",
+    title: "Responder 14 chamados sobre reserva de quadra",
+    agent: "Atendimento",
+    status: "done",
+    time: "há 1 h",
+  },
+  {
+    id: "t5",
+    title: "Gerar os boletos de dezembro",
+    agent: "Cobrança",
+    status: "failed",
+    time: "há 3 h",
+  },
+];
+
+export default function Agents01() {
+  const [tasks, setTasks] = React.useState(TASKS);
+
+  const update = (task: AgentInboxTask, status: AgentInboxTask["status"]) =>
+    setTasks((current) =>
+      current.map((item) => (item.id === task.id ? { ...item, status, time: "agora" } : item)),
+    );
+
+  return (
+    <main className="min-h-svh bg-background text-foreground">
+      <div className="mx-auto flex w-full max-w-3xl flex-col gap-6 px-4 py-10">
+        <header className="flex flex-wrap items-end gap-4">
+          <div className="flex min-w-0 flex-1 flex-col gap-1">
+            <h1 className="text-2xl font-semibold tracking-tight">Agentes</h1>
+            <p className="text-sm text-muted-foreground">
+              O que os agentes estão fazendo em segundo plano e o que espera por você.
+            </p>
+          </div>
+          <Button className="rounded-full">
+            <PlusIcon data-icon="inline-start" aria-hidden />
+            Nova tarefa
+          </Button>
+        </header>
+        <AgentInbox
+          tasks={tasks}
+          onApprove={(task) => update(task, "running")}
+          onReject={(task) => update(task, "stopped")}
+          onRetry={(task) => update(task, "running")}
+          onOpen={() => {}}
+        />
+      </div>
+    </main>
+  );
+}
