@@ -2,7 +2,7 @@
 
 import { TooltipProvider } from "@multiclubes/ui/components/tooltip";
 import { cn } from "cn";
-import type * as React from "react";
+import * as React from "react";
 import { BRAND_COLORS, LogoMark, LogoWordmark } from "@/components/logo";
 import { HexSwatch } from "./hex-swatch";
 import { HomeSection } from "./home-section";
@@ -37,6 +37,31 @@ function enter(
   };
 }
 
+function Panel({
+  active,
+  children,
+  className,
+}: {
+  active: boolean;
+  children: React.ReactNode;
+  className?: string;
+}) {
+  return (
+    <div
+      aria-hidden={!active}
+      className={cn(
+        "absolute inset-0 flex items-center justify-center p-8",
+        active
+          ? "animate-showcase-in"
+          : "pointer-events-none opacity-0 blur-sm transition-[opacity,filter] duration-150 ease-out motion-reduce:transition-none",
+        className,
+      )}
+    >
+      {children}
+    </div>
+  );
+}
+
 /** Login do kit em miniatura (versão compacta do bloco login-01). */
 function MiniLogin({ active }: { active: boolean }) {
   const e = (i: number) => enter(active, i);
@@ -65,37 +90,31 @@ function MiniLogin({ active }: { active: boolean }) {
   );
 }
 
-/** Uma das cinco peças da identidade, num cartão com o nome embaixo. */
-function Tile({
-  label,
-  hint,
-  className,
-  children,
-}: {
-  label: string;
-  hint: string;
-  className?: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <figure
-      className={cn(
-        "flex min-w-0 flex-col overflow-hidden rounded-surface bg-muted/40 ring-1 ring-foreground/5",
-        className,
-      )}
-    >
-      <div className="relative flex h-56 items-center justify-center overflow-hidden p-6 [&>*]:max-h-full">
-        {children}
-      </div>
-      <figcaption className="flex flex-col gap-0.5 px-5 pb-4">
-        <span className="text-sm font-medium">{label}</span>
-        <span className="text-xs text-muted-foreground">{hint}</span>
-      </figcaption>
-    </figure>
-  );
-}
-
 export function HomeShowcase() {
+  const [step, setStep] = React.useState(0);
+  const [paused, setPaused] = React.useState(false);
+  const [reduced, setReduced] = React.useState(true);
+
+  React.useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    setReduced(mq.matches);
+    const on = () => setReduced(mq.matches);
+    mq.addEventListener("change", on);
+    return () => mq.removeEventListener("change", on);
+  }, []);
+
+  const auto = !reduced;
+
+  // Avança uma peça a cada 2,4 s; para com mouse ou foco no palco e para quem prefere menos
+  // movimento (aí as peças ficam na primeira).
+  React.useEffect(() => {
+    if (paused || !auto) return;
+    const id = window.setInterval(() => setStep((c) => (c + 1) % STEPS.length), 2400);
+    return () => window.clearInterval(id);
+  }, [paused, auto]);
+
+  const current = STEPS[step] ?? STEPS[0];
+
   return (
     <HomeSection
       n={4}
@@ -106,98 +125,138 @@ export function HomeShowcase() {
       description="Um sistema único para construir experiências consistentes, preservar a identidade da marca e facilitar a evolução dos produtos."
     >
       <TooltipProvider>
-        <Reveal delay={120} className="grid gap-3 sm:grid-cols-2">
-          <Tile label={STEPS[0].label} hint={STEPS[0].hint}>
-            {/* Ícone do app (o favicon): fundo amarelo e "m" azul no claro; no escuro, as
+        {/* biome-ignore lint/a11y/noStaticElementInteractions: só pausa a troca automática */}
+        <div
+          className="grid min-w-0 gap-4"
+          onMouseEnter={() => setPaused(true)}
+          onMouseLeave={() => setPaused(false)}
+          onFocus={() => setPaused(true)}
+          onBlur={() => setPaused(false)}
+        >
+          <Reveal delay={120}>
+            <div
+              aria-live={auto && !paused ? "off" : "polite"}
+              className="relative mx-auto aspect-square w-full max-w-lg overflow-hidden"
+            >
+              <Panel active={step === 0}>
+                {/* Ícone do app (o favicon): fundo amarelo e "m" azul no claro; no escuro, as
                   cores invertidas, como no Mosaic Loader. */}
-            <div
-              role="img"
-              aria-label="Ícone da Multiclubes"
-              className={cn(
-                "flex size-28 items-center justify-center rounded-[22%] bg-(--icon-bg) text-(--icon-fg) shadow-lg dark:bg-(--icon-fg) dark:text-(--icon-bg)",
-                "animate-fluid-in motion-reduce:animate-none",
-              )}
-              style={
-                {
-                  "--icon-bg": BRAND_COLORS.yellow,
-                  "--icon-fg": BRAND_COLORS.blue,
-                } as React.CSSProperties
-              }
-            >
-              <LogoMark className="h-auto w-[64%]" />
-            </div>
-          </Tile>
-          <Tile label={STEPS[1].label} hint={STEPS[1].hint}>
-            <TypeSpecimen active />
-          </Tile>
-          <Tile label={STEPS[2].label} hint={STEPS[2].hint} className="sm:col-span-2">
-            {/* Mesma moldura e mesmas cores do ícone: amarelo com azul no claro,
+                <div
+                  role="img"
+                  aria-label="Ícone da Multiclubes"
+                  className={cn(
+                    "flex size-36 items-center justify-center rounded-[22%] bg-(--icon-bg) text-(--icon-fg) shadow-lg sm:size-44 dark:bg-(--icon-fg) dark:text-(--icon-bg)",
+                    step === 0 && "animate-fluid-in motion-reduce:animate-none",
+                  )}
+                  style={
+                    {
+                      "--icon-bg": BRAND_COLORS.yellow,
+                      "--icon-fg": BRAND_COLORS.blue,
+                    } as React.CSSProperties
+                  }
+                >
+                  <LogoMark className="h-auto w-[64%]" />
+                </div>
+              </Panel>
+
+              <Panel active={step === 1}>
+                <TypeSpecimen active={step === 1} />
+              </Panel>
+
+              <Panel active={step === 2}>
+                {/* Mesma moldura e mesmas cores do ícone: amarelo com azul no claro,
                     invertido no escuro. O raio em px é o do ícone (22% de 144/176px). */}
-            <div
-              role="img"
-              aria-label="Logo da Multiclubes"
-              className={cn(
-                "flex w-full max-w-md items-center justify-center rounded-[2rem] bg-(--icon-bg) px-10 py-8 text-(--icon-fg) shadow-lg dark:bg-(--icon-fg) dark:text-(--icon-bg)",
-                "animate-fluid-in motion-reduce:animate-none",
-              )}
-              style={
-                {
-                  "--icon-bg": BRAND_COLORS.yellow,
-                  "--icon-fg": BRAND_COLORS.blue,
-                } as React.CSSProperties
-              }
-            >
-              <LogoWordmark className="h-auto w-full" />
-            </div>
-          </Tile>
-          <Tile label={STEPS[3].label} hint={STEPS[3].hint}>
-            <div className="flex w-full flex-col gap-4">
-              <div className="flex justify-center gap-4">
-                <HexSwatch
-                  name="Azul"
+                <div
+                  role="img"
+                  aria-label="Logo da Multiclubes"
                   className={cn(
-                    "size-10 rounded-full",
-                    "animate-fluid-in motion-reduce:animate-none",
+                    "flex w-full max-w-md items-center justify-center rounded-[2rem] bg-(--icon-bg) px-10 py-9 text-(--icon-fg) shadow-lg sm:rounded-[2.4rem] sm:px-12 sm:py-11 dark:bg-(--icon-fg) dark:text-(--icon-bg)",
+                    step === 2 && "animate-fluid-in motion-reduce:animate-none",
                   )}
-                  style={{ backgroundColor: BRAND_COLORS.blue, ["--fluid-index" as string]: 0 }}
-                />
-                <HexSwatch
-                  name="Amarelo"
-                  className={cn(
-                    "size-10 rounded-full",
-                    "animate-fluid-in motion-reduce:animate-none",
-                  )}
-                  style={{
-                    backgroundColor: BRAND_COLORS.yellow,
-                    ["--fluid-index" as string]: 2,
-                  }}
-                />
-              </div>
-              <ul className="grid grid-cols-5 gap-2">
-                {TOKENS.map((t, i) => (
-                  <li key={t.name} className="flex flex-col gap-2">
+                  style={
+                    {
+                      "--icon-bg": BRAND_COLORS.yellow,
+                      "--icon-fg": BRAND_COLORS.blue,
+                    } as React.CSSProperties
+                  }
+                >
+                  <LogoWordmark className="h-auto w-full" />
+                </div>
+              </Panel>
+
+              <Panel active={step === 3}>
+                <div className="flex w-full flex-col gap-6">
+                  <div className="flex justify-center gap-4">
                     <HexSwatch
-                      name={`--${t.name}`}
-                      style={{
-                        transitionDelay: `${300 + i * 90}ms`,
-                      }}
+                      name="Azul"
                       className={cn(
-                        "block aspect-square rounded-xl transition-[background-color,transform] duration-700 motion-reduce:transition-none",
-                        t.className,
+                        "size-16 rounded-full",
+                        step === 3 && "animate-fluid-in motion-reduce:animate-none",
                       )}
+                      style={{ backgroundColor: BRAND_COLORS.blue, ["--fluid-index" as string]: 0 }}
                     />
-                    <span className="truncate text-center font-mono text-xs text-muted-foreground">
-                      {t.name}
-                    </span>
-                  </li>
-                ))}
-              </ul>
+                    <HexSwatch
+                      name="Amarelo"
+                      className={cn(
+                        "size-16 rounded-full",
+                        step === 3 && "animate-fluid-in motion-reduce:animate-none",
+                      )}
+                      style={{
+                        backgroundColor: BRAND_COLORS.yellow,
+                        ["--fluid-index" as string]: 2,
+                      }}
+                    />
+                  </div>
+                  <ul className="grid grid-cols-5 gap-3">
+                    {TOKENS.map((t, i) => (
+                      <li key={t.name} className="flex flex-col gap-2">
+                        <HexSwatch
+                          name={`--${t.name}`}
+                          style={{
+                            backgroundColor: step === 3 ? undefined : t.from,
+                            transitionDelay: step === 3 ? `${300 + i * 90}ms` : "0ms",
+                          }}
+                          className={cn(
+                            "block aspect-square rounded-xl transition-[background-color,transform] duration-700 motion-reduce:transition-none",
+                            step === 3 && t.className,
+                            step === 3 ? "scale-100" : "scale-75",
+                          )}
+                        />
+                        <span className="truncate text-center font-mono text-xs text-muted-foreground">
+                          {t.name}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </Panel>
+
+              <Panel active={step === 4}>
+                <MiniLogin active={step === 4} />
+              </Panel>
             </div>
-          </Tile>
-          <Tile label={STEPS[4].label} hint={STEPS[4].hint}>
-            <MiniLogin active />
-          </Tile>
-        </Reveal>
+          </Reveal>
+          <div className="flex flex-col items-center gap-2 text-center">
+            <p
+              key={current.label}
+              className="animate-fluid-in-sm text-sm motion-reduce:animate-none"
+            >
+              <span className="font-medium">{current.label}</span>
+              <span className="text-muted-foreground"> · {current.hint}</span>
+            </p>
+            <span aria-hidden className="flex gap-1.5">
+              {STEPS.map((s, i) => (
+                <span
+                  key={s.label}
+                  className={cn(
+                    "h-1.5 rounded-full transition-[width,background-color] duration-(--duration-fluid-fast) ease-(--ease-out-fluid) motion-reduce:transition-none",
+                    i === step ? "w-5 bg-foreground" : "w-1.5 bg-foreground/20",
+                  )}
+                />
+              ))}
+            </span>
+          </div>
+        </div>
       </TooltipProvider>
     </HomeSection>
   );
