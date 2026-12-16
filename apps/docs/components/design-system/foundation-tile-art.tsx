@@ -111,16 +111,16 @@ function Typography() {
 }
 
 /* Raio: um cartão com campo e item dentro; o --radius vai e volta e os três acompanham. */
-const RADII = [0, 4, 8, 12, 16];
+const RADII = [0, 8, 16, 24, 32];
 
 function Radius() {
   const { tick, playing, bind } = useTicker({ interval: 900, length: (RADII.length - 1) * 2 });
-  const radius = playing ? (RADII[pingPong(tick, 1, RADII.length)] ?? 10) : 10;
+  const radius = playing ? (RADII[pingPong(tick, 1, RADII.length)] ?? 16) : 16;
   return (
     <Stage bind={bind}>
       <span
         className="flex items-center gap-4"
-        style={{ "--surface-radius": `${radius * 3.2}px` } as React.CSSProperties}
+        style={{ "--surface-radius": `${radius}px` } as React.CSSProperties}
       >
         <span
           className={cn(
@@ -138,7 +138,7 @@ function Radius() {
             )}
           />
         </span>
-        <Value id={radius}>{radius * 3.2}px</Value>
+        <Value id={radius}>{radius}px</Value>
       </span>
     </Stage>
   );
