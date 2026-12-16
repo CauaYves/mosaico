@@ -221,7 +221,7 @@ class PreviewBoundary extends React.Component<
  * O transform faz deste bloco o referencial dos elementos `position: fixed` (a sidebar, por
  * exemplo), que ficam presos e recortados dentro do cartão em vez de cobrir a página.
  */
-function LivePreview({
+export function LivePreview({
   name,
   base,
   getExample,

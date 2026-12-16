@@ -5,12 +5,14 @@ import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
 import Link from "next/link";
 import { BLOCKS } from "@/blocks";
 import { ComponentsMotionGrid, HeroPointer } from "@/components/home/components-motion-grid";
+import { HomeAgents } from "@/components/home/home-agents";
 import { HomeAnatomy } from "@/components/home/home-anatomy";
 import { HomeCompare } from "@/components/home/home-compare";
 import { HomeFacts } from "@/components/home/home-facts";
 import { HomeFoundations } from "@/components/home/home-foundations";
 import { HomeShowcase } from "@/components/home/home-showcase";
 import { HomeStart } from "@/components/home/home-start";
+import { HomeTestimonials } from "@/components/home/home-testimonials";
 import { getComponentPages } from "@/lib/docs";
 
 /** Conta os tokens de cor declarados no tema do kit (`--color-*` do @theme). */
@@ -90,6 +92,7 @@ export default function Page() {
           className="pointer-events-none absolute inset-x-0 -bottom-px z-10 hidden h-32 bg-linear-to-b from-transparent to-background to-85% lg:block"
         />
       </div>
+      <HomeAgents />
       <HomeCompare />
       <HomeShowcase />
       <HomeFoundations />
@@ -99,6 +102,7 @@ export default function Page() {
         blockCount={BLOCKS.length}
         colorCount={countColorTokens()}
       />
+      <HomeTestimonials n={7} />
       <HomeStart />
     </>
   );

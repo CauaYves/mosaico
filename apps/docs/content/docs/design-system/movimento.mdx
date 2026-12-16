@@ -1,0 +1,18 @@
+---
+title: Movimento
+description: As durações, as curvas e as transições fluidas do kit.
+---
+
+Movimento só onde ajuda a entender o que mudou. Interações comuns ficam abaixo de 300 ms com `ease-out`; as entradas fluidas usam `--duration-fluid` e a mola de `--ease-fluid`. Com `prefers-reduced-motion`, o conteúdo só aparece.
+
+| Token | Valor | Uso |
+| --- | --- | --- |
+| `--ease-fluid` | mola em `linear()` | entradas |
+| `--ease-out-fluid` | `cubic-bezier(0.23, 1, 0.32, 1)` | saídas |
+| `--duration-fluid` | `560ms` | página e blocos |
+| `--duration-fluid-fast` | `320ms` | UI pequena |
+| `--fluid-stagger` | `45ms` | intervalo entre irmãos |
+
+<MotionPanel />
+
+As classes, os exemplos e as durações de cada componente estão em [Animações](/docs/animacoes).

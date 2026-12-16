@@ -1,0 +1,59 @@
+---
+title: Tool Call Card
+description: Uma chamada de ferramenta de um agente, com o status e o tempo ao vivo, argumentos e resultado recolhíveis, o erro à vista e o custo.
+---
+
+<ComponentPreview name="tool-call-card-demo" />
+
+Mostra o que um agente pediu a uma ferramenta e o que voltou. O nome sai em fonte mono, o status tem ícone e palavra, e o tempo corre enquanto a chamada roda. Argumentos e resultado ficam recolhidos para não tomar a tela; o erro, quando há, fica à vista.
+
+## Installation
+
+<Installation name="tool-call-card" />
+
+## Usage
+
+```tsx
+import { ToolCallCard } from "@multiclubes/ui/components/tool-call-card"
+```
+
+```tsx
+<ToolCallCard
+  name="socios.buscar_inadimplentes"
+  status="done"
+  duration={1840}
+  args={{ mes: "2026-11" }}
+  result={{ total: 312 }}
+  tokens={1240}
+  cost="R$ 0,02"
+/>
+```
+
+## Como funciona
+
+- **Status:** `queued`, `running`, `done` ou `failed`, mostrados pelo `agent-status`.
+- **Tempo:** rodando, conta em segundos desde `startedAt` (ou desde a montagem) e atualiza a cada segundo; ao terminar, mostra `duration`, como "320 ms", "4,2 s" ou "1 min 05 s".
+- **Argumentos e resultado:** texto sai como está; objeto vira JSON indentado. Cada um abre num `collapsible` com o `code-block`. O resultado só aparece quando a chamada termina.
+- **Erro:** com `status="failed"`, `error` aparece num `code-block` destrutivo, anunciado ao leitor de tela.
+- **Custo:** `tokens` é formatado em pt-BR; `cost` chega já escrito.
+- **Movimento:** abrir e fechar leva 200 ms, com desaceleração, e some com `prefers-reduced-motion`.
+
+## API Reference
+
+### ToolCallCard
+
+| Prop | Tipo | Padrão | Descrição |
+| --- | --- | --- | --- |
+| `name` | `string` | — | Nome da ferramenta. |
+| `status` | `"queued" \| "running" \| "done" \| "failed"` | — | Status da chamada. |
+| `icon` | `ReactNode` | chave inglesa | Ícone da ferramenta. |
+| `startedAt` | `number` | — | Início, em ms desde 1970, para o relógio ao vivo. |
+| `duration` | `number` | — | Quanto levou, em ms. |
+| `error` | `ReactNode` | — | Mensagem de erro, quando falha. |
+| `args` | `unknown` | — | Argumentos: texto ou objeto. |
+| `result` | `unknown` | — | Resultado: texto ou objeto. |
+| `tokens` | `number` | — | Tokens gastos. |
+| `cost` | `string` | — | Custo, já escrito. |
+| `defaultOpen` | `boolean` | `false` | Abre argumentos e resultado no começo. |
+
+As demais props vão para a `div` de fora.

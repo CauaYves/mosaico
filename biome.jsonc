@@ -9,6 +9,8 @@
       "!pnpm-lock.yaml",
       // Gerados por apps/docs/scripts/sync-shadcn.mjs: ficam como no shadcn/ui.
       "!apps/docs/examples",
+      // Ícones do Devicon (licença MIT), copiados como vêm do projeto.
+      "!apps/docs/public/brand/devicon",
       "!apps/docs/content/sources",
       "!apps/docs/.shadcn-upstream",
       // Gerado por packages/ui/scripts/registry/build.ts (checado na CI com --check).

@@ -18,6 +18,7 @@ export const BLOCK_CATEGORIES = [
   { slug: "editor", title: "Editor" },
   { slug: "chat", title: "Chat" },
   { slug: "checkout", title: "Checkout" },
+  { slug: "agents", title: "Agentes" },
 ];
 
 export const BLOCKS: Block[] = [
@@ -70,6 +71,18 @@ export const BLOCKS: Block[] = [
       "Cadastro de cartão: número com a bandeira reconhecida, validade, CVV e nome, com validação",
     categories: ["checkout"],
   },
+  {
+    name: "agents-01",
+    description:
+      "Central de agentes: abas por status com contagem e, em cada tarefa, aprovar, tentar de novo ou abrir",
+    categories: ["featured", "agents"],
+  },
+  {
+    name: "agents-02",
+    description:
+      "Quadro dos agentes por status, com projeto, saída, tempo e custo; os que esperam ganham destaque",
+    categories: ["agents"],
+  },
 ];
 
 export const BlockLoaders: Record<string, () => Promise<{ default: React.ComponentType }>> = {
@@ -77,6 +90,8 @@ export const BlockLoaders: Record<string, () => Promise<{ default: React.Compone
   "sidebar-02": () => import("./sidebar-02"),
   "sidebar-03": () => import("./sidebar-03"),
   "login-01": () => import("./login-01"),
+  "agents-01": () => import("./agents-01"),
+  "agents-02": () => import("./agents-02"),
   "signup-01": () => import("./signup-01"),
   "editor-01": () => import("./editor-01"),
   "chat-01": () => import("./chat-01"),

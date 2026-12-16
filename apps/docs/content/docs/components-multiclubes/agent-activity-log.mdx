@@ -1,0 +1,77 @@
+---
+title: Agent Activity Log
+description: Registro da execução de um agente, linha a linha, com hora, agente, tipo do evento e raias recuadas para os subagentes.
+---
+
+<ComponentPreview name="agent-activity-log-demo" />
+
+Conta o que um agente fez, na ordem: quando começou, a quem repassou, que ferramenta usou, onde errou e tentou de novo, e quando terminou. Os eventos de um subagente ficam numa raia recuada, com uma linha-guia, e uma pergunta à pessoa traz os botões de resposta na própria linha.
+
+## Installation
+
+<Installation name="agent-activity-log" />
+
+## Usage
+
+```tsx
+import {
+  AgentActivityLog,
+  AgentActivityLogActions,
+  AgentActivityLogItem,
+  AgentActivityLogLane,
+} from "@multiclubes/ui/components/agent-activity-log"
+```
+
+```tsx
+<AgentActivityLog aria-label="Execução da conciliação">
+  <AgentActivityLogItem kind="start" time="00:00" agent="Orquestrador">
+    Começou a conciliação.
+  </AgentActivityLogItem>
+  <AgentActivityLogLane label="Eventos do agente Pesquisa">
+    <AgentActivityLogItem kind="tool" time="00:05" agent="Pesquisa">
+      Consultou o extrato bancário.
+    </AgentActivityLogItem>
+  </AgentActivityLogLane>
+  <AgentActivityLogItem kind="question" time="00:41" agent="Cobrança">
+    Posso enviar os lembretes?
+    <AgentActivityLogActions>
+      <Button size="sm">Enviar</Button>
+    </AgentActivityLogActions>
+  </AgentActivityLogItem>
+</AgentActivityLog>
+```
+
+O componente é composto: cada evento é um `AgentActivityLogItem`, na ordem em que aconteceu. Para montar a partir de uma lista de eventos, faça um `map` sobre ela.
+
+## Como funciona
+
+- **Tipos:** `start`, `handoff`, `tool`, `question`, `error`, `retry` e `done`. Cada um tem ícone e palavra ("Início", "Repasse", "Ferramenta", "Pergunta", "Erro", "Nova tentativa", "Concluído"), então a cor nunca é a única pista. Os valores ficam em `AGENT_ACTIVITY_KINDS` e as palavras em `AGENT_ACTIVITY_KIND_LABELS`.
+- **Tons:** o erro usa o vermelho, a pergunta usa o amarelo do destaque no ícone e um fundo suave na linha, o início usa o azul e o fim, o verde. Os demais são neutros.
+- **Raias:** o `AgentActivityLogLane` é uma lista dentro da lista, recuada até o ícone. Dê um `label` a ela para o leitor de tela saber de quem são os eventos.
+- **Hora:** o `time` sai em fonte mono com algarismos tabulares, para as linhas alinharem. Use o tempo desde o início, como "00:12".
+- **Não é um histórico de conversa:** para mensagens entre a pessoa e o agente, use `bubble`. Para os passos de raciocínio de uma resposta, use `trace`.
+
+## API Reference
+
+### AgentActivityLog
+
+Uma `<ol>`. Dê um `aria-label` que diga de que execução é o registro.
+
+### AgentActivityLogItem
+
+| Prop | Tipo | Padrão | Descrição |
+| --- | --- | --- | --- |
+| `kind` | `AgentActivityKind` | — | Tipo do evento: define o ícone, a palavra e o tom. |
+| `time` | `ReactNode` | — | Hora do evento, como "00:12". |
+| `agent` | `ReactNode` | — | Nome do agente que gerou o evento. |
+| `label` | `string` | — | Troca a palavra do tipo. |
+
+O conteúdo (`children`) é o texto do evento, e pode levar um `AgentActivityLogActions`.
+
+### AgentActivityLogLane
+
+| Prop | Tipo | Padrão | Descrição |
+| --- | --- | --- | --- |
+| `label` | `string` | — | Nome da raia para o leitor de tela. |
+
+`AgentActivityLogActions` aceita as props de uma `div`.

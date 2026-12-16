@@ -39,6 +39,8 @@ export function BlockViewer({
   const [viewport, setViewport] = React.useState("desktop");
   // Trocar a key recria o iframe, que recarrega a prévia.
   const [reloads, setReloads] = React.useState(0);
+  // Em repouso, a prévia é só uma janela que some em degradê; o clique abre a prévia de verdade.
+  const [expanded, setExpanded] = React.useState(false);
   const width = VIEWPORTS.find((entry) => entry.value === viewport)?.width ?? "100%";
   const { theme } = useTheme();
 
@@ -85,6 +87,7 @@ export function BlockViewer({
               if (!next[0]) return;
               setViewport(next[0]);
               setView("preview");
+              setExpanded(true);
             }}
             className="rounded-field bg-muted p-0.5"
           >
@@ -118,13 +121,41 @@ export function BlockViewer({
             onClick={() => {
               setReloads((count) => count + 1);
               setView("preview");
+              setExpanded(true);
             }}
           >
             <ArrowClockwiseIcon />
           </Button>
         </div>
       </div>
-      {view === "preview" ? (
+      {view === "preview" && !expanded ? (
+        <button
+          type="button"
+          onClick={() => setExpanded(true)}
+          className="group/peek relative block h-(--preview-height) w-full overflow-hidden rounded-surface bg-muted/40 text-left outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+        >
+          <span className="sr-only">Abrir a prévia interativa: {block.description}</span>
+          <span
+            aria-hidden
+            className="absolute inset-0 [mask-image:linear-gradient(90deg,#000_55%,transparent_92%),linear-gradient(#000_50%,transparent_92%)] [mask-composite:intersect]"
+          >
+            <iframe
+              key={reloads}
+              src={`/view/${block.name}`}
+              title={block.description}
+              tabIndex={-1}
+              loading="lazy"
+              className="pointer-events-none absolute top-8 left-8 h-full w-[max(100%,80rem)] rounded-xl bg-background shadow-[0_0_0_1px_var(--border),0_16px_40px_-16px_rgb(0_0_0/0.2)]"
+            />
+          </span>
+          <span
+            aria-hidden
+            className="absolute bottom-5 left-1/2 -translate-x-1/2 rounded-full bg-background px-3 py-1.5 text-xs font-medium shadow-sm ring-1 ring-border transition-opacity duration-200 group-hover/peek:opacity-100 group-focus-visible/peek:opacity-100 md:opacity-0 motion-reduce:transition-none"
+          >
+            Clique para interagir
+          </span>
+        </button>
+      ) : view === "preview" ? (
         <div
           data-viewport={viewport}
           className="mx-auto h-(--preview-height) max-w-full min-w-80 overflow-hidden transition-[width] duration-300"

@@ -62,6 +62,57 @@ function Panel({
   );
 }
 
+/**
+ * Logo da Multiclubes que nasce do símbolo: o "m" entra sozinho no quadrado amarelo, como o
+ * ícone, e a moldura se abre até mostrar o nome inteiro. O SVG é um só; a moldura recorta.
+ */
+function LogoReveal({ active, reduced }: { active: boolean; reduced: boolean }) {
+  const [open, setOpen] = React.useState(false);
+
+  React.useEffect(() => {
+    if (!active) {
+      setOpen(false);
+      return;
+    }
+    if (reduced) {
+      setOpen(true);
+      return;
+    }
+    const id = window.setTimeout(() => setOpen(true), 450);
+    return () => window.clearTimeout(id);
+  }, [active, reduced]);
+
+  return (
+    <div
+      role="img"
+      aria-label="Logo da Multiclubes"
+      className={cn(
+        "flex items-center justify-center rounded-[1.6rem] bg-(--icon-bg) p-6 text-(--icon-fg) shadow-lg [--logo-h:2rem] sm:rounded-[2.4rem] sm:p-10 sm:[--logo-h:3.25rem] dark:bg-(--icon-fg) dark:text-(--icon-bg)",
+        active && "animate-fluid-in motion-reduce:animate-none",
+      )}
+      style={
+        {
+          "--icon-bg": BRAND_COLORS.yellow,
+          "--icon-fg": BRAND_COLORS.blue,
+        } as React.CSSProperties
+      }
+    >
+      {/* 860.28 × 142.81 é o viewBox do logo; o símbolo ocupa os primeiros ~175. */}
+      <div
+        className="h-(--logo-h) overflow-hidden transition-[width] duration-(--duration-fluid) ease-(--ease-fluid) motion-reduce:transition-none"
+        style={{
+          width: open ? "calc(var(--logo-h) * 6.024)" : "calc(var(--logo-h) * 1.24)",
+        }}
+      >
+        <LogoWordmark
+          aria-hidden
+          className="h-(--logo-h) w-[calc(var(--logo-h)*6.024)] max-w-none"
+        />
+      </div>
+    </div>
+  );
+}
+
 /** Login do kit em miniatura (versão compacta do bloco login-01). */
 function MiniLogin({ active }: { active: boolean }) {
   const e = (i: number) => enter(active, i);
@@ -93,7 +144,6 @@ function MiniLogin({ active }: { active: boolean }) {
 export function HomeShowcase() {
   const [step, setStep] = React.useState(0);
   const [paused, setPaused] = React.useState(false);
-  const [userStopped, setUserStopped] = React.useState(false);
   const [reduced, setReduced] = React.useState(true);
 
   React.useEffect(() => {
@@ -104,93 +154,40 @@ export function HomeShowcase() {
     return () => mq.removeEventListener("change", on);
   }, []);
 
-  const auto = !reduced && !userStopped;
+  const auto = !reduced;
 
-  // Avança uma etapa a cada 3 s; para com mouse ou foco na seção, com o botão de pausa
-  // e para quem prefere menos movimento.
+  // Avança uma peça a cada 2,4 s; para com mouse ou foco no palco e para quem prefere menos
+  // movimento (aí as peças ficam na primeira).
   React.useEffect(() => {
     if (paused || !auto) return;
-    const id = window.setInterval(() => setStep((c) => (c + 1) % STEPS.length), 3000);
-    return () => window.clearInterval(id);
-  }, [paused, auto]);
+    // O logo fica um pouco mais, para o símbolo ter tempo de abrir no nome.
+    const id = window.setTimeout(
+      () => setStep((c) => (c + 1) % STEPS.length),
+      step === 2 ? 3200 : 2400,
+    );
+    return () => window.clearTimeout(id);
+  }, [paused, auto, step]);
+
+  const current = STEPS[step] ?? STEPS[0];
 
   return (
     <HomeSection
-      n={2}
+      n={3}
       id="Multiclubes"
       eyebrow="Branding & Produto"
+      variant="aside"
       title="Uma identidade em todas as interfaces."
       description="Um sistema único para construir experiências consistentes, preservar a identidade da marca e facilitar a evolução dos produtos."
     >
       <TooltipProvider>
         {/* biome-ignore lint/a11y/noStaticElementInteractions: só pausa a troca automática */}
         <div
-          className="grid items-center gap-12 md:grid-cols-2 md:gap-16"
+          className="grid min-w-0 gap-4"
           onMouseEnter={() => setPaused(true)}
           onMouseLeave={() => setPaused(false)}
           onFocus={() => setPaused(true)}
           onBlur={() => setPaused(false)}
         >
-          <Reveal>
-            {!reduced ? (
-              <button
-                type="button"
-                onClick={() => setUserStopped((v) => !v)}
-                aria-pressed={userStopped}
-                className="mb-4 rounded-md px-2 py-1 text-sm text-muted-foreground underline-offset-4 outline-none hover:text-foreground hover:underline focus-visible:ring-2 focus-visible:ring-ring"
-              >
-                {userStopped ? "Retomar troca automática" : "Pausar troca automática"}
-              </button>
-            ) : null}
-            <ol className="flex flex-col">
-              {STEPS.map((s, i) => {
-                const on = i === step;
-                return (
-                  <li
-                    key={s.label}
-                    className="border-b border-border last:border-b-0 md:border-b-0"
-                  >
-                    <button
-                      type="button"
-                      onClick={() => setStep(i)}
-                      aria-current={on ? "step" : undefined}
-                      className="group/step relative flex w-full flex-col gap-1 py-4 text-left outline-none focus-visible:bg-muted/40 focus-visible:ring-2 focus-visible:ring-ring"
-                    >
-                      <span className="flex items-baseline gap-4">
-                        <span
-                          aria-hidden
-                          className="font-mono text-sm text-muted-foreground tabular-nums"
-                        >
-                          {i + 1}.
-                        </span>
-                        <span
-                          className={cn(
-                            "text-4xl leading-tight font-semibold tracking-tight transition-[color,translate] duration-(--duration-fluid-fast) ease-(--ease-out-fluid) motion-reduce:transition-none sm:text-5xl",
-                            on
-                              ? "translate-x-1 text-foreground"
-                              : "text-muted-foreground group-hover/step:text-foreground",
-                          )}
-                        >
-                          {s.label}
-                        </span>
-                      </span>
-                      <span
-                        className={cn(
-                          "grid pl-9 transition-[grid-template-rows,opacity] duration-(--duration-fluid-fast) ease-(--ease-out-fluid) motion-reduce:transition-none sm:pl-10",
-                          on ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0",
-                        )}
-                      >
-                        <span className="overflow-hidden text-sm text-muted-foreground">
-                          {s.hint}
-                        </span>
-                      </span>
-                    </button>
-                  </li>
-                );
-              })}
-            </ol>
-          </Reveal>
-
           <Reveal delay={120}>
             <div
               aria-live={auto && !paused ? "off" : "polite"}
@@ -222,24 +219,7 @@ export function HomeShowcase() {
               </Panel>
 
               <Panel active={step === 2}>
-                {/* Mesma moldura e mesmas cores do ícone: amarelo com azul no claro,
-                    invertido no escuro. O raio em px é o do ícone (22% de 144/176px). */}
-                <div
-                  role="img"
-                  aria-label="Logo da Multiclubes"
-                  className={cn(
-                    "flex w-full max-w-md items-center justify-center rounded-[2rem] bg-(--icon-bg) px-10 py-9 text-(--icon-fg) shadow-lg sm:rounded-[2.4rem] sm:px-12 sm:py-11 dark:bg-(--icon-fg) dark:text-(--icon-bg)",
-                    step === 2 && "animate-fluid-in motion-reduce:animate-none",
-                  )}
-                  style={
-                    {
-                      "--icon-bg": BRAND_COLORS.yellow,
-                      "--icon-fg": BRAND_COLORS.blue,
-                    } as React.CSSProperties
-                  }
-                >
-                  <LogoWordmark className="h-auto w-full" />
-                </div>
+                <LogoReveal active={step === 2} reduced={reduced} />
               </Panel>
 
               <Panel active={step === 3}>
@@ -294,6 +274,26 @@ export function HomeShowcase() {
               </Panel>
             </div>
           </Reveal>
+          <div className="flex flex-col items-center gap-2 text-center">
+            <p
+              key={current.label}
+              className="animate-fluid-in-sm text-sm motion-reduce:animate-none"
+            >
+              <span className="font-medium">{current.label}</span>
+              <span className="text-muted-foreground"> · {current.hint}</span>
+            </p>
+            <span aria-hidden className="flex gap-1.5">
+              {STEPS.map((s, i) => (
+                <span
+                  key={s.label}
+                  className={cn(
+                    "h-1.5 rounded-full transition-[width,background-color] duration-(--duration-fluid-fast) ease-(--ease-out-fluid) motion-reduce:transition-none",
+                    i === step ? "w-5 bg-foreground" : "w-1.5 bg-foreground/20",
+                  )}
+                />
+              ))}
+            </span>
+          </div>
         </div>
       </TooltipProvider>
     </HomeSection>

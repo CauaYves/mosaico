@@ -132,12 +132,20 @@ export function CommandMenu({
       >
         <CommandEmpty>Nenhum resultado.</CommandEmpty>
         <CommandGroup heading={query ? "Páginas" : "Comece por aqui"}>
-          {sections.map((item) => (
-            <CommandItem key={item.url} value={item.title} onSelect={() => go(item.url)}>
-              <ArrowRightIcon />
-              {item.title}
-            </CommandItem>
-          ))}
+          {/* Os fundamentos do design system só aparecem ao digitar; antes, basta a visão geral. */}
+          {(query ? sections : sections.filter((item) => item.designSystem !== "foundation")).map(
+            (item) => (
+              <CommandItem
+                key={item.url}
+                value={item.title}
+                keywords={item.keywords}
+                onSelect={() => go(item.url)}
+              >
+                <ArrowRightIcon />
+                {item.title}
+              </CommandItem>
+            ),
+          )}
         </CommandGroup>
         <CommandGroup heading={query ? "Componentes" : "Componentes populares"}>
           {(query ? components : components.slice(0, SUGGESTED)).map((item) => (

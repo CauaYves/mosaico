@@ -1,7 +1,7 @@
 import { Button } from "@multiclubes/ui/components/button";
 import Link from "next/link";
 import { CommandMenu } from "@/components/command-menu";
-import { LogoMark } from "@/components/logo";
+import { MosaicoMark } from "@/components/logo";
 import { MainNav } from "@/components/main-nav";
 import { MobileNav } from "@/components/mobile-nav";
 import { ModeSwitcher } from "@/components/mode-switcher";
@@ -28,7 +28,7 @@ export function SiteHeader() {
             <ModeSwitcher />
           </div>
           <Link href="/" aria-label="Mosaico, início" className="flex items-center justify-center">
-            <LogoMark className="size-7" />
+            <MosaicoMark className="size-7" />
           </Link>
           <div className="flex justify-end">
             <MobileNav sections={SECTIONS} components={components} />
@@ -43,7 +43,7 @@ export function SiteHeader() {
             nativeButton={false}
             render={<Link href="/" />}
           >
-            <LogoMark className="size-5" />
+            <MosaicoMark className="size-5" />
             <span className="sr-only">Mosaico</span>
           </Button>
           <MainNav items={NAV_ITEMS} className="flex" />

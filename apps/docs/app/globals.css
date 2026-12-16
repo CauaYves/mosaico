@@ -247,3 +247,176 @@
     background-color: var(--color-code-highlight);
   }
 }
+
+/* Escopo claro dentro de uma página escura (a vitrine "Claro e escuro" da home): os tokens
+   principais voltam aos valores do tema claro do kit. */
+.theme-light {
+  --surface: oklch(0.98 0 0);
+  --surface-foreground: oklch(0.145 0 0);
+  --code: var(--surface);
+  --code-foreground: var(--surface-foreground);
+  --code-highlight: oklch(0.96 0 0);
+  --code-number: oklch(0.56 0 0);
+  --line: oklch(0.145 0 0 / 0.08);
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.44 0.213 263);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.55 0.19 263);
+  color-scheme: light;
+}
+
+/* Bento "Feito para agentes" da home ------------------------------------------------------- */
+
+/* Órbita: cada caminho gira meia volta pelo arco de cima e some nas pontas; o ícone gira ao
+   contrário para ficar sempre em pé. */
+@keyframes bento-orbit-arc {
+  0% {
+    opacity: 0;
+    rotate: 180deg;
+  }
+  10%,
+  90% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    rotate: 360deg;
+  }
+}
+@keyframes bento-orbit-upright {
+  0% {
+    rotate: -180deg;
+  }
+  100% {
+    rotate: -360deg;
+  }
+}
+.bento-orbit-path {
+  animation: bento-orbit-arc var(--t) linear var(--d) infinite;
+}
+.bento-orbit-path[data-back] {
+  animation-direction: reverse;
+}
+.bento-orbit-logo {
+  animation: bento-orbit-upright var(--t) linear var(--d) infinite;
+}
+.bento-orbit-path[data-back] .bento-orbit-logo {
+  animation-direction: reverse;
+}
+
+/* Peça que pousa no painel, linhas que entram e marcas que pulam. */
+@keyframes bento-land {
+  0% {
+    opacity: 0;
+    scale: 0.97;
+  }
+}
+@keyframes bento-row-in {
+  0% {
+    opacity: 0;
+    filter: blur(3px);
+    translate: 0 8px;
+  }
+}
+@keyframes bento-pop {
+  0% {
+    scale: 0.9;
+  }
+  60% {
+    scale: 1.08;
+  }
+  100% {
+    scale: 1;
+  }
+}
+@keyframes bento-roll {
+  0% {
+    opacity: 0;
+    translate: 0 60%;
+  }
+}
+@keyframes bento-grow {
+  0% {
+    opacity: 0;
+    scale: 1 0.2;
+  }
+}
+@keyframes bento-value {
+  0% {
+    opacity: 0;
+    filter: blur(3px);
+  }
+}
+@keyframes bento-select {
+  0% {
+    opacity: 0;
+    scale: 0.97;
+  }
+}
+@keyframes bento-in {
+  0% {
+    opacity: 0;
+    translate: 0 -4px;
+  }
+}
+@keyframes bento-shine {
+  0% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: -100% 0;
+  }
+}
+@keyframes bento-pixel {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Texto com brilho correndo, para o "Instalando…" do agente. */
+.bento-shine-text {
+  background:
+    linear-gradient(
+      90deg,
+      var(--muted-foreground) 35%,
+      var(--foreground) 50%,
+      var(--muted-foreground) 65%
+    )
+    0 0 / 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: bento-shine 1.6s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bento-orbit-path,
+  .bento-orbit-logo {
+    animation-play-state: paused;
+  }
+  .bento-motion,
+  .bento-motion * {
+    animation: none !important;
+    transition: none !important;
+  }
+  .bento-shine-text {
+    animation: none;
+    color: var(--muted-foreground);
+    background: none;
+  }
+}

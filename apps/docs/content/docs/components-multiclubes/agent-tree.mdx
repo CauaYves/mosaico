@@ -1,0 +1,74 @@
+---
+title: Agent Tree
+description: Árvore de cartões com o orquestrador e os subagentes, ligados por linhas, com status, ferramentas, tempo e custo somado por ramo.
+---
+
+<ComponentPreview name="agent-tree-demo" />
+
+Mostra quem coordena e quem executa: o orquestrador no topo e os subagentes abaixo, ligados por linhas. Cada cartão traz o papel, o status, as ferramentas, o tempo e o custo; quem tem filhos mostra o custo do ramo inteiro.
+
+## Installation
+
+<Installation name="agent-tree" />
+
+## Usage
+
+```tsx
+import { AgentTree, type AgentTreeNode } from "@multiclubes/ui/components/agent-tree"
+```
+
+```tsx
+const root: AgentTreeNode = {
+  id: "orquestrador",
+  name: "Orquestrador",
+  role: "Conciliação de mensalidades",
+  status: "running",
+  cost: 0.08,
+  children: [
+    { id: "pesquisa", name: "Pesquisa", status: "done", cost: 0.21 },
+    { id: "cobranca", name: "Cobrança", status: "waiting", cost: 0.05 },
+  ],
+}
+
+<AgentTree root={root} aria-label="Agentes da conciliação" />
+```
+
+## Em reais
+
+Com `currency="BRL"`, os custos saem como "R$ 1,20".
+
+<ComponentPreview name="agent-tree-brl" />
+
+## Como funciona
+
+- **Dados:** a árvore vem de um objeto só, `root`, com os subagentes em `children`, em quantos níveis precisar.
+- **Custo do ramo:** o cartão de quem tem filhos mostra "Ramo" e a soma do próprio custo com o de todos os descendentes. `agentBranchCost` faz a mesma conta fora do componente, e `formatAgentCost` formata em pt-BR, como "US$ 0,42".
+- **Teclado:** é uma árvore (`role="tree"`) com uma parada só no Tab. As setas para cima e para baixo andam na ordem de leitura, a direita desce ao primeiro filho, a esquerda sobe ao pai, e Home e End vão ao primeiro e ao último.
+- **Leitor de tela:** cada cartão é anunciado com nível e posição, e com um nome completo, como "Cobrança, Lembretes aos sócios, Precisa de você, custo: US$ 0,05". As ferramentas têm nome além do ícone.
+- **Status:** usa o chip de `agent-status`, com ícone e palavra. O amarelo marca quem espera a pessoa e o vermelho, só falha.
+- **Largura:** cada cartão tem 224 px. Árvores largas rolam na horizontal dentro do componente.
+
+## API Reference
+
+### AgentTree
+
+| Prop | Tipo | Padrão | Descrição |
+| --- | --- | --- | --- |
+| `root` | `AgentTreeNode` | — | O orquestrador, com os subagentes em `children`. |
+| `currency` | `"USD" \| "BRL"` | `"USD"` | Moeda dos custos. |
+| `aria-label` | `string` | `"Agentes"` | Nome da árvore para o leitor de tela. |
+
+### AgentTreeNode
+
+| Campo | Tipo | Descrição |
+| --- | --- | --- |
+| `id` | `string` | Identificador único na árvore. |
+| `name` | `string` | Nome do agente. |
+| `role` | `string` | O que o agente faz. |
+| `status` | `AgentStatusValue` | Status do agente. |
+| `tools` | `{ label: string; icon: ReactNode }[]` | Ferramentas, com nome e ícone. |
+| `cost` | `number` | Custo do próprio agente, sem os filhos. |
+| `time` | `string` | Tempo decorrido. |
+| `children` | `AgentTreeNode[]` | Subagentes. |
+
+As demais props vão para a `<div>` de fora.

@@ -1,0 +1,53 @@
+---
+title: Agent Status
+description: Status de um agente, tarefa ou etapa em ícone e palavra, o mesmo vocabulário em todos os componentes de agentes.
+---
+
+<ComponentPreview name="agent-status-demo" />
+
+Os seis estados que um agente pode ter (rodando, precisa de você, concluído, falhou, na fila e parado), sempre com ícone e palavra. Os outros componentes de agentes usam este mesmo vocabulário, então o status lê igual na caixa de entrada, no quadro e na linha do tempo.
+
+## Installation
+
+<Installation name="agent-status" />
+
+## Usage
+
+```tsx
+import { AgentStatus, AgentStatusDot } from "@multiclubes/ui/components/agent-status"
+```
+
+```tsx
+<AgentStatus status="waiting" />
+```
+
+## Em listas densas
+
+Quando não cabe o chip, use o ponto: a palavra do status vai para o leitor de tela, e o nome ao lado diz de que agente se trata.
+
+<ComponentPreview name="agent-status-dot" />
+
+## Como funciona
+
+- **Nunca só cor:** o chip mostra ícone e palavra; o ponto leva a palavra no `aria-label`.
+- **Um destaque:** "Precisa de você" é o único estado em amarelo, porque é o único que pede ação. Rodando usa a cor primária; falhou, a destrutiva.
+- **Movimento:** o ponto de "rodando" pulsa, e o pulso some para quem prefere menos movimento.
+- **Tons compartilhados:** `AGENT_STATUS_TONES` expõe as classes de cada estado, para outros componentes pintarem blocos e faixas com as mesmas cores.
+
+## API Reference
+
+### AgentStatus
+
+| Prop | Tipo | Padrão | Descrição |
+| --- | --- | --- | --- |
+| `status` | `AgentStatusValue` | — | Um dos valores de `AGENT_STATUSES`. |
+| `label` | `string` | — | Troca a palavra do status. |
+
+### AgentStatusDot
+
+| Prop | Tipo | Padrão | Descrição |
+| --- | --- | --- | --- |
+| `status` | `AgentStatusValue` | — | Um dos valores de `AGENT_STATUSES`. |
+| `label` | `string` | — | Troca o texto lido pelo leitor de tela. |
+
+As demais props vão para o `<span>` de fora.
