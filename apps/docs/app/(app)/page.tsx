@@ -4,60 +4,16 @@ import { Button } from "@multiclubes/ui/components/button";
 import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
 import Link from "next/link";
 import { BLOCKS } from "@/blocks";
-import type { GalleryItem } from "@/components/components-gallery";
 import { ComponentsMotionGrid, HeroPointer } from "@/components/home/components-motion-grid";
 import { HomeAgents } from "@/components/home/home-agents";
 import { HomeAnatomy } from "@/components/home/home-anatomy";
 import { HomeCompare } from "@/components/home/home-compare";
 import { HomeFacts } from "@/components/home/home-facts";
 import { HomeFoundations } from "@/components/home/home-foundations";
-import { HomeGallery } from "@/components/home/home-gallery";
 import { HomeShowcase } from "@/components/home/home-showcase";
 import { HomeStart } from "@/components/home/home-start";
 import { HomeTestimonials } from "@/components/home/home-testimonials";
-import { getComponentCategory, NEW_COMPONENTS } from "@/lib/component-categories";
-import { getComponentNeed } from "@/lib/component-guide";
 import { getComponentPages } from "@/lib/docs";
-
-/** Itens da galeria da home: componentes (com os de agentes à parte) e blocos. */
-function galleryItems() {
-  const components: GalleryItem[] = getComponentPages().map((entry) => {
-    const name = entry.slug.at(-1) ?? "";
-    return {
-      name,
-      title: entry.title,
-      description: entry.description,
-      url: entry.url,
-      category: getComponentCategory(name),
-      multiclubes: entry.multiclubes,
-      isNew: NEW_COMPONENTS.has(name),
-      variations: 0,
-      need: getComponentNeed(name),
-    };
-  });
-  const byNew = (a: GalleryItem, b: GalleryItem) =>
-    Number(b.isNew) - Number(a.isNew) || a.title.localeCompare(b.title, "pt-BR");
-  const blocks: GalleryItem[] = BLOCKS.map((block) => ({
-    name: block.name,
-    title: block.name,
-    description: block.description,
-    url: `/view/${block.name}`,
-    category: "Blocos",
-    multiclubes: true,
-    isNew: false,
-    variations: 0,
-    need: block.description,
-    preview: block.name,
-  }));
-  return {
-    // O chip de status é peça de apoio: na galeria, só as interfaces de agentes.
-    agents: components
-      .filter((item) => item.category === "Agentes" && item.name !== "agent-status")
-      .sort(byNew),
-    components: components.filter((item) => item.category !== "Marca").sort(byNew),
-    blocks,
-  };
-}
 
 /** Conta os tokens de cor declarados no tema do kit (`--color-*` do @theme). */
 function countColorTokens() {
@@ -137,7 +93,6 @@ export default function Page() {
         />
       </div>
       <HomeAgents />
-      <HomeGallery n={2} {...galleryItems()} />
       <HomeCompare />
       <HomeShowcase />
       <HomeFoundations />
@@ -147,7 +102,7 @@ export default function Page() {
         blockCount={BLOCKS.length}
         colorCount={countColorTokens()}
       />
-      <HomeTestimonials n={8} />
+      <HomeTestimonials n={7} />
       <HomeStart />
     </>
   );

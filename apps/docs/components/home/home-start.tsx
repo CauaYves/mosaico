@@ -53,7 +53,7 @@ const FAQ = [
 export function HomeStart() {
   return (
     <HomeSection
-      n={9}
+      n={8}
       id="comece"
       eyebrow="Comece"
       title="Três passos e está no ar"

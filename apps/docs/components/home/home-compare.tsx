@@ -51,7 +51,7 @@ export function HomeCompare() {
 
   return (
     <HomeSection
-      n={3}
+      n={2}
       id="padrao"
       eyebrow="Design System"
       title="A diferença está nos detalhes"

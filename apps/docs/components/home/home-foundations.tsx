@@ -10,7 +10,7 @@ import { Reveal } from "./reveal";
 export function HomeFoundations() {
   return (
     <HomeSection
-      n={5}
+      n={4}
       id="fundamentos"
       eyebrow="Fundamentos"
       title="Fundamentos centralizados para escalabilidade"

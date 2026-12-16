@@ -75,7 +75,7 @@ export function HomeAnatomy() {
 
   return (
     <HomeSection
-      n={6}
+      n={5}
       id="anatomia"
       eyebrow="Componentes"
       title="Cada parte tem um motivo"

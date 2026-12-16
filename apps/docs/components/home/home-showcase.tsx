@@ -117,7 +117,7 @@ export function HomeShowcase() {
 
   return (
     <HomeSection
-      n={4}
+      n={3}
       id="Multiclubes"
       eyebrow="Branding & Produto"
       variant="aside"
