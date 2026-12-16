@@ -62,6 +62,57 @@ function Panel({
   );
 }
 
+/**
+ * Logo da Multiclubes que nasce do símbolo: o "m" entra sozinho no quadrado amarelo, como o
+ * ícone, e a moldura se abre até mostrar o nome inteiro. O SVG é um só; a moldura recorta.
+ */
+function LogoReveal({ active, reduced }: { active: boolean; reduced: boolean }) {
+  const [open, setOpen] = React.useState(false);
+
+  React.useEffect(() => {
+    if (!active) {
+      setOpen(false);
+      return;
+    }
+    if (reduced) {
+      setOpen(true);
+      return;
+    }
+    const id = window.setTimeout(() => setOpen(true), 450);
+    return () => window.clearTimeout(id);
+  }, [active, reduced]);
+
+  return (
+    <div
+      role="img"
+      aria-label="Logo da Multiclubes"
+      className={cn(
+        "flex items-center justify-center rounded-[1.6rem] bg-(--icon-bg) p-6 text-(--icon-fg) shadow-lg [--logo-h:2rem] sm:rounded-[2.4rem] sm:p-10 sm:[--logo-h:3.25rem] dark:bg-(--icon-fg) dark:text-(--icon-bg)",
+        active && "animate-fluid-in motion-reduce:animate-none",
+      )}
+      style={
+        {
+          "--icon-bg": BRAND_COLORS.yellow,
+          "--icon-fg": BRAND_COLORS.blue,
+        } as React.CSSProperties
+      }
+    >
+      {/* 860.28 × 142.81 é o viewBox do logo; o símbolo ocupa os primeiros ~175. */}
+      <div
+        className="h-(--logo-h) overflow-hidden transition-[width] duration-(--duration-fluid) ease-(--ease-fluid) motion-reduce:transition-none"
+        style={{
+          width: open ? "calc(var(--logo-h) * 6.024)" : "calc(var(--logo-h) * 1.24)",
+        }}
+      >
+        <LogoWordmark
+          aria-hidden
+          className="h-(--logo-h) w-[calc(var(--logo-h)*6.024)] max-w-none"
+        />
+      </div>
+    </div>
+  );
+}
+
 /** Login do kit em miniatura (versão compacta do bloco login-01). */
 function MiniLogin({ active }: { active: boolean }) {
   const e = (i: number) => enter(active, i);
@@ -109,9 +160,13 @@ export function HomeShowcase() {
   // movimento (aí as peças ficam na primeira).
   React.useEffect(() => {
     if (paused || !auto) return;
-    const id = window.setInterval(() => setStep((c) => (c + 1) % STEPS.length), 2400);
-    return () => window.clearInterval(id);
-  }, [paused, auto]);
+    // O logo fica um pouco mais, para o símbolo ter tempo de abrir no nome.
+    const id = window.setTimeout(
+      () => setStep((c) => (c + 1) % STEPS.length),
+      step === 2 ? 3200 : 2400,
+    );
+    return () => window.clearTimeout(id);
+  }, [paused, auto, step]);
 
   const current = STEPS[step] ?? STEPS[0];
 
@@ -164,24 +219,7 @@ export function HomeShowcase() {
               </Panel>
 
               <Panel active={step === 2}>
-                {/* Mesma moldura e mesmas cores do ícone: amarelo com azul no claro,
-                    invertido no escuro. O raio em px é o do ícone (22% de 144/176px). */}
-                <div
-                  role="img"
-                  aria-label="Logo da Multiclubes"
-                  className={cn(
-                    "flex w-full max-w-md items-center justify-center rounded-[2rem] bg-(--icon-bg) px-10 py-9 text-(--icon-fg) shadow-lg sm:rounded-[2.4rem] sm:px-12 sm:py-11 dark:bg-(--icon-fg) dark:text-(--icon-bg)",
-                    step === 2 && "animate-fluid-in motion-reduce:animate-none",
-                  )}
-                  style={
-                    {
-                      "--icon-bg": BRAND_COLORS.yellow,
-                      "--icon-fg": BRAND_COLORS.blue,
-                    } as React.CSSProperties
-                  }
-                >
-                  <LogoWordmark className="h-auto w-full" />
-                </div>
+                <LogoReveal active={step === 2} reduced={reduced} />
               </Panel>
 
               <Panel active={step === 3}>
