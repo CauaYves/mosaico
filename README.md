@@ -139,6 +139,7 @@ O andamento da revisão de cada componente (direção visual, testes, acessibili
 | `packages/typescript-config` | `tsconfig`s compartilhados |
 | `packages/biome-config` | Configuração base do Biome |
 | `skills/` | Skill `mosaico-design`, com as regras para materiais da Multiclubes |
+| `packages/ui/skills` | Skills instaladas pela base do registry: `mosaico-ui`, `mosaico-prototipo` e `mosaico-telas` |
 | `docs/plano.md` | Objetivo, arquitetura, decisões e plano de execução |
 
 ## Rodando localmente
@@ -223,7 +224,7 @@ Detalhes de instalação, temas de cliente e fonte estão na página [Instalaç�
 
 A página `/docs/para-ia` traz os princípios do Mosaico escritos como instrução para uma IA (relatórios, documentação, templates de e-mail, protótipos). Ela também sai em Markdown puro em `/md/para-ia`, e o catálogo publica um índice em `/llms.txt`.
 
-A skill `skills/mosaico-design` carrega essas instruções sozinha quando alguém pede material da Multiclubes. Para instalar, copie a pasta para `~/.claude/skills/` (Claude Code) ou envie-a como skill no Claude. Em apps que usam o kit, `npx shadcn@latest init CauaYves/mosaico/base` instala duas skills: `mosaico-ui`, com as regras de código, e `mosaico-prototipo`, com o ciclo para construir e lapidar uma tela (alvo, cenários, conferência por captura e revisão).
+A skill `skills/mosaico-design` carrega essas instruções sozinha quando alguém pede material da Multiclubes. Para instalar, copie a pasta para `~/.claude/skills/` (Claude Code) ou envie-a como skill no Claude. Em apps que usam o kit, `npx shadcn@latest init CauaYves/mosaico/base` instala três skills: `mosaico-ui`, com as regras de código; `mosaico-prototipo`, com o ciclo para construir e lapidar uma tela (alvo, cenários, conferência por captura e revisão); e `mosaico-telas`, o caminho obrigatório de toda tela nova (entender o pedido, construir só com o kit, pesquisar o mercado e refinar pelas capturas até o OK visual de quem pediu).
 
 As referências das skills são geradas da página. Depois de mudar `apps/docs/content/docs/para-ia.mdx` ou o guia de componentes, rode `pnpm --filter docs sync:ia`.
 

@@ -43,6 +43,7 @@ const SKILLS: Record<string, string[]> = {
     "references/revisao.md",
     "references/armadilhas.md",
   ],
+  "mosaico-telas": ["SKILL.md"],
 };
 
 /**
@@ -66,7 +67,7 @@ export function buildBaseItem(
     extends: "none",
     title: "Base do Mosaico",
     description:
-      "Configura um projeto para o Mosaico: ícones Phosphor, tema Multiclubes, utilitários e as skills do kit para o Claude (.claude/skills/mosaico-ui e mosaico-prototipo).",
+      "Configura um projeto para o Mosaico: ícones Phosphor, tema Multiclubes, utilitários e as skills do kit para o Claude (.claude/skills/mosaico-ui, mosaico-prototipo e mosaico-telas).",
     config: {
       style: "base-luma",
       iconLibrary: "phosphor",
