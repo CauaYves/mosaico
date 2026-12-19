@@ -47,6 +47,7 @@ test("a base usa Phosphor, não estende o shadcn oficial e instala as skills do 
     "~/.claude/skills/mosaico-prototipo/references/conferencia.md",
     "~/.claude/skills/mosaico-prototipo/references/revisao.md",
     "~/.claude/skills/mosaico-prototipo/references/armadilhas.md",
+    "~/.claude/skills/mosaico-telas/SKILL.md",
   ]);
   for (const file of base.files ?? []) expect(file.content?.length).toBeGreaterThan(100);
 });
